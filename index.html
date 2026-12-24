@@ -2,8 +2,21 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Chụp kỷ yếu</title>
-<meta name="description" content="Thiệp mời chụp kỷ yếu dạng phim hoạt hình 46 giây vẽ tay từng khung, chạy theo nhạc; hết phim nhạc vẫn chạy tiếp. Bấm mở phong bì, xem một bạn khủng long nằm mơ rồi giật mình tỉnh dậy, rủ bạn bè đi chụp hình; cuối phim bút chì viết tấm thiệp với ngày 24/1, 10h30 sáng, THCS Đặng Thai Mai, có nút lưu vào lịch và thanh đang phát nhạc để dừng, tua, tắt tiếng.">
+<title>Đức Minh mời bạn chụp kỷ yếu</title>
+<meta name="description" content="Mình có một tấm thiệp gửi bạn. Bật loa rồi mở ra xem nha!">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thiệp của Đức Minh">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:title" content="Đức Minh mời bạn chụp kỷ yếu">
+<meta property="og:description" content="Mình có một tấm thiệp gửi bạn. Bật loa rồi mở ra xem nha!">
+<meta property="og:url" content="https://ducminhgraduation.vercel.app/">
+<meta property="og:image" content="https://ducminhgraduation.vercel.app/img/xem-truoc.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Một phong bì thiệp, cả nhóm bạn đứng vẫy tay phía sau">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ducminhgraduation.vercel.app/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -12,6 +25,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#14163a;color:var(--ink);font-family:"Patrick Hand","Comic Sans MS",cursive}
 #film{position:fixed;inset:0;overflow:hidden;background:#14163a;transition:background .3s}
+#edge{position:absolute;left:0;top:0;width:100%;height:calc(100% - var(--ph));pointer-events:none}
 #box{position:absolute;left:50%;container-type:inline-size}
 #box video{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}#box video.on{opacity:1}
 #band{position:absolute;left:0;right:0;bottom:0;height:var(--ph);background:#14121c}
@@ -19,7 +33,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#14163a;color:var(--in
 .do{position:absolute;display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:10px;translate:-50% -50%;white-space:nowrap;transition:opacity .25s,visibility .25s}
 .do.off{opacity:0;visibility:hidden}
 #a0{left:50%;top:84%;flex-direction:column;gap:6px;color:#fff;font-size:20px}
-#a1{left:65.2%;top:85.5%}
+#a1{left:65.2%;top:84.2%}
 .tall #a0{top:78%}.tall #a1{left:50%;top:87.4%}
 button,.btn{font:inherit;color:inherit;cursor:pointer}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 18px 6px;font-size:clamp(17px,1.45cqw,28px);line-height:1;text-decoration:none;color:var(--ink);background:var(--yel);border:4px solid var(--ink);border-radius:14px 10px 16px 9px}
@@ -45,15 +59,16 @@ button,.btn{font:inherit;color:inherit;cursor:pointer}
 #bar::-moz-range-thumb{width:11px;height:11px;border:4px solid var(--ink);border-radius:50%;background:var(--yel)}
 
 @media(max-width:480px){#np{grid-template-columns:62px minmax(0,1fr) auto auto;gap:2px 9px}.tape{width:62px}#np .ti{font-size:18px}#np .ti small{font-size:15px}#eq{display:none}}
-@media(max-height:480px){:root{--ph:66px}#np{padding:3px 10px;bottom:4px}.tape{width:60px}#np .ti{font-size:17px}.ic{width:38px;height:38px}}
+@media(max-height:480px){:root{--ph:66px}#np{padding:3px 10px;bottom:4px}.tape{width:60px}#np .ti{font-size:17px}.ic{width:38px;height:38px}#a0{top:87%;gap:2px}#go{min-height:44px;font-size:20px;padding:4px 24px 6px}#a1{top:87.6%;gap:7px}#a1 .btn{min-height:32px;padding:1px 11px 3px;font-size:15px;border-width:3px}}
 </style>
 </head>
 <body>
 <main id="film">
   <h1 class="sr">Đức Minh mời bạn chụp kỷ yếu</h1>
+  <canvas id="edge" aria-hidden="true"></canvas>
   <div id="box">
     <video id="v0" muted loop playsinline preload="auto" aria-hidden="true" class="on"></video>
-    <video id="v1" muted playsinline preload="auto" aria-label="Phim hoạt hình vẽ tay: một bạn khủng long nằm mơ thấy cả lớp ra trường, giật mình tỉnh dậy, rồi chừa sẵn một chỗ và rủ bạn đi chụp kỷ yếu"></video>
+    <video id="v1" muted playsinline preload="auto" aria-label="Phim hoạt hình của tấm thiệp"></video>
     <video id="v2" muted loop playsinline preload="auto" aria-hidden="true"></video>
     <div class="do" id="a0"><button class="btn" id="go" type="button" disabled>Đang gấp thiệp…</button><span>Nhớ bật loa</span></div>
     <div class="do off" id="a1"><a class="btn" id="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ch%E1%BB%A5p%20k%E1%BB%B7%20y%E1%BA%BFu%20v%E1%BB%9Bi%20%C4%90%E1%BB%A9c%20Minh&amp;dates=20270124T103000/20270124T113000&amp;ctz=Asia/Ho_Chi_Minh&amp;location=THCS%20%C4%90%E1%BA%B7ng%20Thai%20Mai">Lưu vào lịch</a><button class="btn w" id="again" type="button">Xem lại</button></div>
@@ -76,12 +91,21 @@ const lv=(k,t)=>+(ENV[k][Math.max(0,Math.min(ENV[0].length-1,t*20|0))]||0)/9,cl=
 const PLAY='<svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>',SND='<svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path d="M16 8q4 4 0 8M19 5q6 7 0 14" fill="none" stroke="#14121c" stroke-width="2.4" stroke-linecap="round"/></svg>',OFF='<svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="#14121c" stroke-width="2.6" stroke-linecap="round"/></svg>';
 let tall=null,mode=0,drag=false,roll=0,last=0;
 for(let i=0;i<9;i++)eq.append(document.createElement('i'));
+// where the window is wider or taller than the picture, the rest is its own reflection, or a blur of it
+let gx=0,gy=0,seen=-1,rim=0,soft=false;const edge=$('#edge'),pen=edge.getContext('2d');
+function spill(){const a=v.find(e=>e.classList.contains('on'));if(edge.hidden||!a||a.readyState<2||a.seeking)return;const k=a.currentTime+100*v.indexOf(a);if(k===seen)return;seen=k;
+  const W=edge.width,H=edge.height,X=a.videoWidth,Y=a.videoHeight;pen.setTransform(1,0,0,1,0,0);
+  if(a===v[0]){pen.clearRect(0,0,W,H);return}                      // the night sky is one flat colour already
+  if(soft){const k=Math.max(W/X,H/Y);pen.drawImage(a,(W-X*k)/2,(H-Y*k)/2,X*k,Y*k);return}
+  const n=X*Math.min(rim,gx/(W-2*gx)),r=W-gx;                       // only the rim: no lettering there
+  pen.setTransform(-1,0,0,1,2*gx,0);pen.drawImage(a,0,0,n,Y,gx-1,0,gx+1,H);pen.setTransform(-1,0,0,1,2*r,0);pen.drawImage(a,X-n,0,n,Y,r-gx,0,gx+1,H)}
 // two films were drawn: a wide one and a tall one
 function size(){const W=innerWidth,H=innerHeight-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ph')),T=W<H;
   if(T!==tall){tall=T;film.classList.toggle('tall',T);['mo','film','thiep'].forEach((n,i)=>v[i].src=`phim/${n}_${T?'t':'w2'}.mp4`);if(mode!==1&&!calm)v[mode].play().catch(()=>{})}
-  const w=T?900:2000,h=T?1600:900,s=Math.min(Math.max(W/w,H/h),T?Math.min(W/w,H/h)*1.12:Math.min(W/1460,H/h*1.1));box.style.width=w*s+'px';box.style.height=h*s+'px';box.style.top=(H-h*s)/2+'px';box.style.marginLeft=-w*s/2+'px'}
+  const w=T?900:2000,h=T?1600:900,s=Math.min(Math.max(W/w,H/h),T?Math.min(W/w,H/h)*1.05:Math.min(W/1460,H/h));box.style.width=w*s+'px';box.style.height=h*s+'px';box.style.top=(H-h*s)/2+'px';box.style.marginLeft=-w*s/2+'px';
+  gx=Math.max(0,(W-w*s)/2);gy=Math.max(0,(H-h*s)/2);edge.width=Math.max(1,W|0);edge.height=Math.max(1,H|0);edge.hidden=gx<1&&gy<1;rim=T?.075:.13;soft=gy>=1||gx/(w*s)>rim*1.6;edge.style.filter=soft?'blur(22px)':'';edge.style.transform=soft?'scale(1.1)':'';seen=-1}
 addEventListener('resize',size);size();
-const BG=['#14163a','#14121c','#ffc454'];
+const BG=['#14163a','#14121c','#f6c074'];
 function show(m){mode=m;const a=v[m];const sw=()=>{if(mode===m)v.forEach((e,i)=>e.classList.toggle('on',i===m))};
   if(m!==1){a.currentTime=0;if(!calm)a.play().catch(()=>{})}
   if(a.readyState>=2&&!a.seeking)sw();else{a.addEventListener('seeked',sw,{once:true});setTimeout(sw,600)}
@@ -100,7 +124,7 @@ function follow(t,run){if(mode!==1)return;if(t>=END-.02){show(2);return}
   const d=t-flm.currentTime;if(Math.abs(d)>.4)flm.currentTime=t+.08;else flm.playbackRate=1+cl(d*.7,-.12,.12)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){au.pause()}else if(mode!==1&&!calm)v[mode].play().catch(()=>{})});
 document.addEventListener('keydown',e=>{if(e.key===' '&&!e.target.closest('button,a,input')&&!go.disabled){e.preventDefault();pp.click()}});
-function tick(ms){const dt=Math.min(.1,(ms-last)/1000);last=ms;const t=au.currentTime||0,run=!au.paused&&!au.ended,at=t<SONG?t:END+t-SONG;follow(t,run);
+function tick(ms){const dt=Math.min(.1,(ms-last)/1000);last=ms;const t=au.currentTime||0,run=!au.paused&&!au.ended,at=t<SONG?t:END+t-SONG;follow(t,run);spill();
   if(!drag)bar.value=at;bar.style.setProperty('--p',100*at/82.3+'%');bar.setAttribute('aria-valuetext',`${Math.floor(at)} giây`);
   if(run)roll+=dt*170;reels.forEach(r=>r.style.transform=`rotate(${roll}deg)`);
   [...eq.children].forEach((e,i)=>e.style.transform=`scaleY(${run?.12+.88*cl(lv(i<4?0:1,t-i*.012)*(.55+.45*Math.sin(t*17+i*2.1)**2)):.1})`);
