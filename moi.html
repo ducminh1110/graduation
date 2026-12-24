@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Tạo link mời</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14121c;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;padding:28px 16px 60px;background:#f6c074;color:var(--ink);font:21px/1.35 "Patrick Hand","Comic Sans MS",cursive}
+main{max-width:640px;margin:auto;padding:22px 20px 26px;background:#fffae8;border:4px solid var(--ink);border-radius:16px 11px 18px 12px}
+h1{margin:0 0 4px;font-size:34px;line-height:1.1;font-weight:400;color:#c9213c}
+p{margin:0 0 12px}
+textarea{width:100%;height:150px;padding:10px 12px;font:inherit;color:inherit;background:#fff;border:4px solid var(--ink);border-radius:12px;resize:vertical}
+ul{list-style:none;margin:16px 0 0;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:3px solid #ecdcb4}
+li div{flex:1}li b{display:block;font-weight:400;font-size:23px;overflow-wrap:anywhere}li a{display:block;font-size:16px;color:#1f66a8;overflow-wrap:anywhere}
+button{flex:none;min-height:44px;padding:4px 16px 6px;font:inherit;color:inherit;background:#ffd23f;border:4px solid var(--ink);border-radius:14px 10px 16px 9px;cursor:pointer}
+button:hover{background:#ffe07a}:focus-visible{outline:4px solid #2f8fe8;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<h1>Tạo link mời</h1>
+<p><label for="n">Mỗi dòng một tên. Ai mở link của mình sẽ thấy tên mình trong phim.</label></p>
+<textarea id="n" spellcheck="false" placeholder="Lan&#10;Cô Hương&#10;Bà ngoại"></textarea>
+<ul id="l"></ul>
+</main>
+<script>
+const n=document.querySelector('#n'),l=document.querySelector('#l'),home=new URL('./',location.href).href.split(/[?#]/)[0];
+async function copy(t,b){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}b.textContent='Đã chép';setTimeout(()=>b.textContent='Chép link',1500)}
+function draw(){l.replaceChildren(...[...new Set(n.value.split('\n').map(q=>q.replace(/\s+/g,' ').trim().slice(0,24).trim()).filter(Boolean))].map(q=>{const u=home+'?ten='+encodeURIComponent(q).replace(/%20/g,'+'),li=document.createElement('li'),d=document.createElement('div'),b=document.createElement('b'),a=document.createElement('a'),k=document.createElement('button');
+b.textContent=q;a.textContent=a.href=u;a.target='_blank';k.textContent='Chép link';k.type='button';k.onclick=()=>copy(u,k);d.append(b,a);li.append(d,k);return li}));try{localStorage.setItem('ten',n.value)}catch(e){}}
+try{n.value=localStorage.getItem('ten')||''}catch(e){}n.oninput=draw;draw();
+</script>
+</body>
+</html>
