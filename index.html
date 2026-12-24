@@ -3,684 +3,112 @@
 <head>
 <meta charset="utf-8">
 <title>Chụp kỷ yếu</title>
-<meta name="claude:search" content="Thiệp mời chụp kỷ yếu của Đức Minh, gửi bạn bè và người thân. 10h30 Chủ nhật 24/1 tại trường THCS Đặng Thai Mai. Có tấm thiệp mở ra được và tranh vẽ tay lớp 42 bạn.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
+<meta name="description" content="Thiệp mời chụp kỷ yếu dạng phim hoạt hình 46 giây vẽ tay từng khung, chạy theo nhạc; hết phim nhạc vẫn chạy tiếp. Bấm mở phong bì, xem một bạn khủng long nằm mơ rồi giật mình tỉnh dậy, rủ bạn bè đi chụp hình; cuối phim bút chì viết tấm thiệp với ngày 24/1, 10h30 sáng, THCS Đặng Thai Mai, có nút lưu vào lịch và thanh đang phát nhạc để dừng, tua, tắt tiếng.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--ink:#1d1b22;--sky:#7cc8ee;--grass:#7ece60;--board:#265446;--cork:#ecc894;--paper:#fffbf0;--red:#d8324c;--yel:#ffd23f;--pop:cubic-bezier(.2,1.5,.4,1)}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--sky);color:var(--ink);font:400 21px/1.5 "Patrick Hand","Comic Sans MS",cursive}
-img{display:block;max-width:100%;height:auto}
-h1,h2,p{margin:0}
-h2{font-size:clamp(36px,5.2vw,62px);line-height:1.1;font-weight:400;text-wrap:balance}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 26px 9px;border:4px solid var(--ink);border-radius:14px 20px 12px 22px/20px 12px 22px 14px;background:var(--yel);color:var(--ink);font:inherit;font-size:24px;line-height:1.1;text-decoration:none;cursor:pointer;transition:transform .15s}
-.btn:hover{transform:rotate(-2deg) scale(1.04)}
-.btn:active{transform:translateY(3px)}
-.btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
-section{position:relative}
-.tear{position:absolute;left:0;top:-44px;width:max(100%,1200px);max-width:none;height:46px;object-fit:cover;object-position:left bottom;z-index:3;pointer-events:none}
+:root{--ink:#14121c;--paper:#fffae8;--red:#ec3750;--yel:#ffd23f;--ph:94px;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#14163a;color:var(--ink);font-family:"Patrick Hand","Comic Sans MS",cursive}
+#film{position:fixed;inset:0;overflow:hidden;background:#14163a;transition:background .3s}
+#box{position:absolute;left:50%;container-type:inline-size}
+#box video{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}#box video.on{opacity:1}
+#band{position:absolute;left:0;right:0;bottom:0;height:var(--ph);background:#14121c}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.do{position:absolute;display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:10px;translate:-50% -50%;white-space:nowrap;transition:opacity .25s,visibility .25s}
+.do.off{opacity:0;visibility:hidden}
+#a0{left:50%;top:84%;flex-direction:column;gap:6px;color:#fff;font-size:20px}
+#a1{left:65.2%;top:85.5%}
+.tall #a0{top:78%}.tall #a1{left:50%;top:87.4%}
+button,.btn{font:inherit;color:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 18px 6px;font-size:clamp(17px,1.45cqw,28px);line-height:1;text-decoration:none;color:var(--ink);background:var(--yel);border:4px solid var(--ink);border-radius:14px 10px 16px 9px}
+#go{min-height:54px;padding:6px 30px 8px;font-size:clamp(23px,1.9cqw,34px)}
+.tall .btn{font-size:clamp(16px,4.2cqw,30px)}.tall #go{font-size:clamp(23px,6cqw,40px)}
+.btn.w{background:#fff}.btn:hover{background:#ffe07a}.btn.w:hover{background:#ffeef0}.btn:active{translate:0 3px}.btn[disabled]{background:#d9d6e4;cursor:progress}
+:focus-visible{outline:4px solid #2f8fe8;outline-offset:3px}
 
-/* two drawings of the same friend, swapped, so the lines wobble */
-.pal{position:absolute;transform-origin:50% 100%}
-.pal img{width:100%}
-.pal img+img{position:absolute;inset:0;opacity:0}
+/* now playing */
+#np{position:absolute;left:50%;bottom:9px;z-index:9;translate:-50% 0;width:min(560px,calc(100vw - 24px));display:grid;grid-template-columns:78px minmax(0,1fr) auto auto;align-items:center;gap:4px 12px;padding:9px 12px 9px 10px;background:var(--paper);border:4px solid var(--ink);border-radius:16px 11px 18px 12px}
+.tape{position:relative;width:78px;grid-row:1/3}.tape img{display:block;width:100%}
+.tape i{position:absolute;width:21%;aspect-ratio:1;top:50%;background:url(img/reel.webp) 0 0/100%}.tape i:nth-of-type(1){left:27%}.tape i:nth-of-type(2){right:27%}
+#np .ti{font-size:21px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#np .ti small{font-size:17px;color:#5b5668}
+#eq{display:flex;align-items:flex-end;gap:3px;height:26px}#eq i{width:5px;height:100%;background:var(--red);transform-origin:50% 100%;transform:scaleY(.1)}
+.ic{width:44px;height:44px;display:grid;place-items:center;padding:0;background:var(--yel);border:4px solid var(--ink);border-radius:50%;grid-row:1/3;grid-column:4}
+.ic svg{width:22px;height:22px;fill:var(--ink)}
+#mute{grid-column:3;background:#fff}
+.pr{grid-column:2;display:flex;align-items:center;gap:10px}
+#bar{-webkit-appearance:none;appearance:none;flex:1;height:22px;margin:0;background:none;cursor:pointer}
+#bar::-webkit-slider-runnable-track{height:9px;border:3px solid var(--ink);border-radius:6px;background:linear-gradient(var(--red),var(--red)) 0/var(--p,0%) 100% no-repeat #fff}
+#bar::-moz-range-track{height:4px;border:3px solid var(--ink);border-radius:6px;background:linear-gradient(var(--red),var(--red)) 0/var(--p,0%) 100% no-repeat #fff}
+#bar::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;margin-top:-7px;border:4px solid var(--ink);border-radius:50%;background:var(--yel)}
+#bar::-moz-range-thumb{width:11px;height:11px;border:4px solid var(--ink);border-radius:50%;background:var(--yel)}
 
-/* hero */
-.hero{height:100svh;min-height:500px;max-height:1100px;overflow:clip}
-.hero .sun{position:absolute;left:3vw;top:3svh;width:clamp(96px,13vw,210px)}
-.cloud{position:absolute}
-.c1{width:24vw;left:22vw;top:5svh}.c2{width:19vw;right:24vw;top:25svh}.c3{width:16vw;left:6vw;top:37svh}
-.phuong{position:absolute;right:-20px;top:-14px;width:clamp(230px,33vw,600px)}
-.say{position:absolute;z-index:4;left:50%;top:3.5svh;width:min(56vw,80svh);translate:-50% 0;text-align:center}
-.say .m{display:none}
-.info{display:inline-block;margin-top:1.4svh;padding:6px 24px 8px;background:var(--paper);border:4px solid var(--ink);border-radius:10px 18px 12px 16px;font-size:clamp(20px,3.3svh,31px);line-height:1.25;rotate:-1deg}
-.info small{display:block;font-size:.8em;color:#c0203c}
-.hill{position:absolute;left:50%;bottom:0;width:max(100%,1500px);max-width:none;height:36svh;translate:-50% 0;object-fit:fill}
-.school{position:absolute;left:50%;bottom:29svh;height:29svh;width:auto;max-width:none;translate:-50% 0}
-.p-b1{left:19vw;bottom:3svh;width:min(20vw,36svh)}
-.p-b2{right:19vw;bottom:5svh;width:min(15vw,29svh)}
-.p-b3{left:4vw;bottom:8svh;width:min(15vw,29svh)}
-.p-b4{right:1vw;bottom:9svh;width:min(18vw,30svh)}
-.p-b5{left:46vw;bottom:2svh;width:min(12vw,22svh)}
-.petal{position:absolute;z-index:5;top:-60px;width:26px;pointer-events:none}
-
-/* card */
-.card-sec{background:var(--grass);padding:120px 20px 200px;display:grid;justify-items:center;gap:26px;overflow-x:clip}
-.card{position:relative;width:min(500px,100%,max(390px,68svh));aspect-ratio:763/1074;perspective:2400px;transition:translate 1.1s cubic-bezier(.5,0,.2,1)}
-.letter{position:absolute;inset:0;padding:13.5% 9% 8% 16%;background:url(img/letter.webp) center/100% 100% no-repeat;display:flex;flex-direction:column;container-type:inline-size;line-height:1.36}
-.letter p{font-size:7.6cqw}
-.letter p+p{margin-top:.6em}
-.letter b{font-weight:400;color:#c0203c}
-.letter .sig{margin-top:auto;align-self:flex-end;font-size:11cqw;line-height:1.1;text-align:right}
-.letter .sig small{display:block;font-size:.6em}
-.flap{position:absolute;inset:0;z-index:2;padding:0;border:0;background:none;cursor:pointer;transform-style:preserve-3d;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.5,0,.2,1)}
-.flap:focus-visible{outline:4px solid var(--ink);outline-offset:6px}
-.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.face>img{width:100%;height:100%}
-.back{transform:rotateY(180deg);background:url(img/letter.webp) center/100% 100% no-repeat;display:grid;place-items:center;align-content:center;gap:3%}
-.back img{width:56%;height:auto}.back img+img{width:48%}
-.open .flap{transform:rotateY(-178deg)}
-.open.card{translate:50% 0}
-.when{display:none}
-
-/* class picture */
-.lop-sec{background:var(--board);color:#fffdf4;padding:90px 20px 200px;text-align:center}
-.lop-sec p{margin:10px auto 34px;max-width:36em;font-size:24px}
-.lop{position:relative;width:min(1240px,100%);margin:0 auto 34px}
-.pane{overflow-x:auto;border:14px solid #fffdf4;border-bottom-width:20px;border-radius:3px;background:#fffdf4;rotate:-.8deg;box-shadow:0 14px 0 -4px #0003}
-.pane img{width:100%}
-.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-.hint{display:none}
-.cap{position:fixed;z-index:20;left:0;top:0;width:84px;pointer-events:none}
-
-/* memories */
-.mem-sec,.lop-sec{overflow-x:clip}
-.mem-sec{background:var(--cork);padding:90px 20px 210px;text-align:center}
-.mems{display:grid;grid-template-columns:repeat(4,1fr);gap:0;max-width:1300px;margin:46px auto 0;padding:0}
-.mems li{list-style:none;padding:12px 12px 14px;background:#fffdf6;border:4px solid var(--ink);font-size:clamp(20px,1.9vw,25px);line-height:1.25;transition:transform .3s var(--pop);position:relative}
-.mems img{width:100%;margin-bottom:10px;border:3px solid var(--ink)}
-.mems li:nth-child(1){transform:rotate(-5deg)}
-.mems li:nth-child(2){transform:translateY(36px) rotate(3deg)}
-.mems li:nth-child(3){transform:translateY(-6px) rotate(-2.5deg)}
-.mems li:nth-child(4){transform:translateY(30px) rotate(5deg)}
-.mems li:hover{transform:rotate(0) scale(1.1);z-index:2}
-
-/* stickers */
-.stk{position:absolute;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.s1{left:17vw;top:9svh;width:clamp(54px,6vw,100px);rotate:-6deg}
-.s2{left:22vw;top:15svh;width:clamp(48px,5vw,86px);rotate:8deg}
-.s3{left:13.5vw;top:20svh;width:clamp(46px,4.8vw,80px);rotate:-14deg}
-.s4{right:18vw;bottom:36svh;width:clamp(120px,15vw,250px);rotate:4deg}
-.s5{left:30vw;top:44svh;width:clamp(60px,7vw,120px);rotate:0deg}
-.s6{left:36vw;bottom:17svh;width:min(11vw,20svh);rotate:-4deg}
-.s7{left:62vw;bottom:3svh;width:min(6vw,10svh);rotate:0deg}
-.s8{right:15vw;bottom:2svh;width:min(8vw,14svh);rotate:9deg}
-.s9{left:.6vw;bottom:1svh;width:min(9vw,15svh);rotate:-8deg}
-.s10{left:1.5vw;top:26px;width:clamp(80px,9vw,150px);rotate:-8deg}
-.s11{left:13vw;top:30px;width:clamp(50px,5vw,84px);rotate:12deg}
-.s12{right:14vw;top:30px;width:clamp(46px,4.6vw,78px);rotate:14deg}
-.s13{right:1.5vw;top:0;width:clamp(70px,7.5vw,130px);rotate:9deg}
-.s14{left:.5vw;bottom:26px;width:clamp(150px,17vw,290px);rotate:-5deg}
-.s15{left:19vw;bottom:14px;width:clamp(76px,8vw,130px);rotate:7deg}
-.s16{left:47vw;bottom:22px;width:clamp(80px,8.5vw,140px);rotate:-6deg}
-.s17{right:19vw;bottom:36px;width:clamp(100px,10vw,170px);rotate:10deg}
-.s18{right:1vw;bottom:20px;width:clamp(110px,12vw,200px);rotate:7deg}
-.s19{left:2vw;top:40px;width:clamp(96px,12vw,200px);rotate:-10deg}
-.s20{left:16vw;top:110px;width:clamp(40px,4.4vw,74px);rotate:-12deg}
-.s21{right:3vw;top:40px;width:clamp(100px,12vw,200px);rotate:8deg}
-.s22{right:18vw;top:120px;width:clamp(44px,4.6vw,78px);rotate:10deg}
-.s23{left:3vw;bottom:24px;width:clamp(76px,8.5vw,140px);rotate:-9deg}
-.s24{left:15vw;bottom:44px;width:clamp(120px,15vw,240px);rotate:-5deg}
-.s25{right:17vw;bottom:44px;width:clamp(90px,10vw,170px);rotate:6deg}
-.s26{right:4vw;bottom:24px;width:clamp(76px,8vw,130px);rotate:9deg}
-.s27{left:4vw;top:34px;width:clamp(80px,8vw,130px);rotate:-14deg}
-.s28{right:3vw;top:20px;width:clamp(120px,13vw,220px);rotate:5deg}
-.s29{left:14vw;top:60px;width:clamp(90px,9vw,150px);rotate:-8deg}
-.s30{right:17vw;top:36px;width:clamp(64px,6.4vw,110px);rotate:10deg}
-.s31{left:2vw;bottom:14px;width:clamp(80px,8.5vw,140px);rotate:10deg}
-.s32{left:26vw;bottom:20px;width:clamp(90px,9vw,150px);rotate:-8deg}
-.s33{left:52vw;bottom:26px;width:clamp(70px,7vw,110px);rotate:6deg}
-.s34{right:3vw;bottom:14px;width:clamp(120px,13vw,220px);rotate:4deg}
-.s35{left:5vw;top:60px;width:clamp(90px,10vw,170px);rotate:-6deg}
-.s36{left:22vw;top:90px;width:44px;rotate:10deg}
-.s37{right:24vw;top:70px;width:38px;rotate:-14deg}
-.s38{right:8vw;top:150px;width:52px;rotate:6deg}
-
-/* playground: everything is a share of the yard's width */
-.play-sec{background:var(--sky);padding:70px 0 0;text-align:center;overflow:clip}
-.play-sec h2{padding:0 20px;position:relative;z-index:2}
-.yard{position:relative;container-type:inline-size;width:max(100%,900px);left:50%;translate:-50% 0;height:58vw;min-height:522px}
-.y{position:absolute;max-width:none}.y .fr{width:100%;position:relative}
-.ground{left:0;bottom:0;width:100%;height:27cqw;object-fit:fill}
-.rainb{left:38cqw;top:1cqw;width:24cqw}.cl1{left:20cqw;top:3cqw;width:14cqw}.cl2{right:18cqw;top:7cqw;width:15cqw}
-.ykite{right:5cqw;top:0;width:8cqw;rotate:14deg}
-.ytree{left:-3cqw;bottom:20cqw;width:26cqw}
-.swing{left:16cqw;bottom:15cqw;width:36cqw}.swing .fr{z-index:2;pointer-events:none}
-.seat{position:absolute;top:3%;width:45%;transform-origin:50% 0}.seat.a{left:8%}.seat.b{left:46%}
-.slide{left:52cqw;bottom:14cqw;width:28cqw}
-.rider{position:absolute;left:0;top:0;width:41%;transform:translate(-6%,-69%)}
-.ycart{right:1cqw;bottom:13cqw;width:19cqw}.ybal{right:15cqw;bottom:29cqw;width:5cqw}.ybal2{right:1cqw;bottom:30cqw;width:5cqw}
-.ybench{right:23cqw;bottom:4cqw;width:17cqw}
-.yhop{left:37cqw;bottom:3cqw;width:20cqw}
-.saw{left:3cqw;bottom:2cqw;width:31cqw}.saw .fr{transform-origin:50% 88%}.piv{position:absolute;left:50%;bottom:-6%;width:20%;translate:-50% 0}
-.yball{right:12cqw;bottom:3cqw;width:6cqw}.yshut{left:52cqw;top:12cqw;width:5cqw;rotate:160deg}
-
-/* sprite strips: --n drawings side by side */
-.sp{background-size:calc(var(--n)*100%) 100%;background-repeat:no-repeat}
-.row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px}
-.b2{background:#fffbf0}
-.bfly{width:clamp(38px,4.4vw,70px);z-index:4}.f1{left:27vw;top:58svh}.f2{right:24vw;top:16svh}
-
-/* road */
-.road-sec{background:#bee6fa;padding:64px 0 0;text-align:center;overflow:clip}
-.road-sec h2{position:relative;z-index:3}
-.town{position:relative;container-type:inline-size;width:max(100%,760px);left:50%;translate:-50% 0;height:clamp(460px,46vw,700px)}
-.houses{position:absolute;left:0;right:0;bottom:29%;height:56%;background:url(img/street.webp) 0 100%/auto 100% repeat-x}
-.tar{position:absolute;left:0;right:0;bottom:0;height:31%;background:url(img/road.webp) 0 0/auto 100% repeat-x}
-.bus{left:0;bottom:7%;width:44cqw;translate:28cqw 0}
-.wh{position:absolute;width:15%;top:79.06%;margin:-7.4% 0 0 -7.5%}
-.wait{left:77cqw;bottom:20%;width:9cqw}.bm{left:3cqw;bottom:25%;width:15cqw}
-.dogrun{left:12cqw;bottom:1%;width:12cqw}.henrun{left:66cqw;bottom:-1%;width:14cqw}.moto{left:0;bottom:17%;width:17cqw;translate:-30cqw 0}
-
-/* envelope */
-.mail{position:relative;width:min(500px,100%,max(390px,68svh));display:grid;z-index:3}
-.mail .card{grid-area:1/1;width:100%;z-index:1}
-.env{display:none;position:absolute;left:-12%;width:124%;max-width:none;top:19.4%;pointer-events:none}
-.anim .env{display:block}.sealed{visibility:hidden}.sealed .card{transform:scale(.56)}
-.eb{z-index:0}.ef{z-index:2}.el{z-index:3;transform-origin:50% 0}.es{z-index:4;left:39%;width:22%;top:44%}
-
-/* school day */
-.day-sec{background:#ffd67a;padding:84px 20px 120px;text-align:center}
-.films{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;max-width:1080px;margin:40px auto 0;padding:0;list-style:none}
-.films li{background:#fffdf6;border:5px solid var(--ink);padding:12px;border-radius:6px 12px 5px 10px}
-.films li:nth-child(1){rotate:-1.6deg}.films li:nth-child(2){rotate:1.2deg;translate:0 26px}.films li:nth-child(3){rotate:1deg}.films li:nth-child(4){rotate:-1.4deg;translate:0 26px}
-.film{aspect-ratio:480/400;border:4px solid var(--ink)}
-.films p{padding:10px 4px 2px;font-size:clamp(19px,2.1vw,26px);line-height:1.25}
-
-/* football */
-.ball-sec{background:#9cdcf5;padding:74px 0 60px;text-align:center;overflow:clip}
-.ball-sec h2{padding:0 20px}
-.match{position:relative;container-type:inline-size;width:max(100%,680px);left:50%;translate:-50% 0;height:clamp(400px,43vw,680px);margin-bottom:26px}
-.match>*{position:absolute;max-width:none}
-.crowd{left:0;bottom:22cqw;width:100%;height:18cqw}
-.grass{left:0;bottom:0;width:100%;height:25cqw;object-fit:fill}
-.net{right:3cqw;bottom:12cqw;width:25cqw;transform-origin:50% 0}
-.who{width:19cqw;aspect-ratio:355/334}
-.gk{right:9cqw;bottom:8cqw;--n:4;background-image:url(img/keep.webp)}
-.st{left:30cqw;bottom:4cqw;--n:6;background-image:url(img/run_o.webp)}
-.bl{left:0;top:auto;bottom:4.6cqw;width:5cqw;translate:46cqw 0}
-.vao{left:32cqw;top:3cqw;width:36cqw;opacity:0}
-.ball-sec .row{position:relative;z-index:3;padding:0 20px}
-.over{position:fixed;z-index:30;left:0;top:0;max-width:none;pointer-events:none}
-
-/* chalk */
-.chalk{position:absolute;width:clamp(90px,11vw,180px);fill:none;stroke:#fffdf4;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
-.ck1{left:26vw;top:20px}.ck2{right:27vw;bottom:10px}
-.chalk path{stroke-dasharray:1 1.2}
-
-/* photo */
-.fws img{position:absolute;opacity:0}
-.group>*{position:absolute;z-index:3}
-.g1{left:4vw;bottom:120px;width:min(19vw,250px)}.g2{left:22vw;bottom:96px;width:min(16vw,210px)}.g3{left:42vw;bottom:80px;width:min(13vw,160px)}
-.joy{left:54vw;bottom:66px;width:min(23vw,300px);aspect-ratio:341/334}.g5{right:3vw;bottom:96px;width:min(21vw,270px)}.g6{left:35vw;bottom:-60px;width:min(11vw,130px);z-index:4!important}
-.pola{width:min(620px,92vw);max-height:96svh;padding:18px 18px 20px;border:4px solid var(--ink);border-radius:4px;background:#fffdf6;color:var(--ink);text-align:center;overflow:auto}
-.pola img{width:100%;border:4px solid var(--ink)}.pola p{margin:14px 0 14px;font-size:clamp(24px,4vw,33px);line-height:1.15}
-.pola::backdrop{background:#141a38cc}
-
-/* goodbye */
-.end{background:#263268;color:#fffdf4;min-height:780px;height:112svh;max-height:1060px;padding:90px 20px 0;text-align:center;overflow:clip}
-.end h2,.end p,.end .row{position:relative;z-index:5}
-.end p{font-size:27px;margin:10px 0 22px}
-.end .hill{z-index:1;height:320px;filter:brightness(.62) saturate(.85) hue-rotate(14deg)}
-
-@media (max-width:800px){
- .s1{left:auto;right:auto;top:auto;bottom:auto;left:3vw;top:43svh;width:15vw}
- .s2{display:none}
- .s3{display:none}
- .s4{left:auto;right:auto;top:auto;bottom:auto;right:1vw;bottom:33svh;width:31vw}
- .s5{display:none}
- .s6{display:none}
- .s7{left:auto;right:auto;top:auto;bottom:auto;left:64vw;bottom:8svh;width:11vw}
- .s8{display:none}
- .s9{display:none}
- .s10{left:auto;right:auto;top:auto;bottom:auto;left:-10px;top:-6px;width:74px}
- .s11{display:none}
- .s12{left:auto;right:auto;top:auto;bottom:auto;right:16px;top:-14px;width:54px}
- .s13{display:none}
- .s14{left:auto;right:auto;top:auto;bottom:auto;left:-14px;bottom:44px;width:120px}
- .s15{display:none}
- .s16{display:none}
- .s17{display:none}
- .s18{left:auto;right:auto;top:auto;bottom:auto;right:-10px;bottom:40px;width:92px}
- .s19{display:none}
- .s20{display:none}
- .s21{display:none}
- .s22{display:none}
- .s23{left:auto;right:auto;top:auto;bottom:auto;left:10px;bottom:46px;width:64px}
- .s24{display:none}
- .s25{display:none}
- .s26{left:auto;right:auto;top:auto;bottom:auto;right:12px;bottom:46px;width:60px}
- .s27{display:none}
- .s28{display:none}
- .s29{display:none}
- .s30{display:none}
- .s31{left:auto;right:auto;top:auto;bottom:auto;left:0;bottom:46px;width:72px}
- .s32{display:none}
- .s33{display:none}
- .s34{left:auto;right:auto;top:auto;bottom:auto;right:4px;bottom:44px;width:104px}
- .s35{left:auto;right:auto;top:auto;bottom:auto;left:12px;top:24px;width:74px}
- .s36{display:none}
- .s37{left:auto;right:auto;top:auto;bottom:auto;right:20px;top:50px;width:40px}
- .s38{display:none}
- .bfly{width:36px}.f1{left:70vw;top:44svh}.f2{right:auto;left:12vw;top:52svh}
- .town{width:100%;height:112vw}.houses{height:44%}
- .bus{width:80cqw;translate:4cqw 0;bottom:9%}.wait{left:82cqw;bottom:24%;width:16cqw}.bm{width:30cqw;left:-2cqw;bottom:26%}
- .dogrun{width:24cqw;left:4cqw}.henrun{width:27cqw;left:62cqw}.moto{width:34cqw;translate:-60cqw 0}
- .env{left:-2%;width:104%;top:24%}.es{left:39%;width:22%;top:45%}.anim.sealed .card{transform:scale(.46)}
- .films{grid-template-columns:1fr;gap:22px;max-width:430px}.films li:nth-child(n){translate:none}
- .match{width:100%;height:118vw}
- .crowd{height:27cqw;width:150cqw;bottom:60cqw}.grass{height:64cqw}
- .net{width:42cqw;right:-3cqw;bottom:36cqw}.who{width:38cqw}.gk{right:2cqw;bottom:29cqw}.st{left:14cqw;bottom:12cqw}
- .bl{width:9cqw;bottom:13cqw;translate:46cqw 0}.vao{left:10cqw;width:76cqw;top:4cqw}
- .chalk{display:none}
- .end{height:auto;min-height:0;max-height:none;padding-bottom:470px}
- .g1{left:-3vw;bottom:210px;width:36vw}.g2{left:auto;right:2vw;bottom:226px;width:30vw}.g3{left:37vw;bottom:176px;width:27vw}.joy{left:-2vw;bottom:36px;width:48vw}.g5{right:-3vw;bottom:60px;width:44vw}.g6{left:41vw;bottom:-40px;width:20vw}
- .yard{width:100%;height:226vw;min-height:0}
- .ground{height:150cqw}
- .rainb{left:22cqw;top:4cqw;width:56cqw}.cl1{left:-6cqw;top:12cqw;width:32cqw}.cl2{right:-8cqw;top:22cqw;width:34cqw}
- .ykite{right:5cqw;top:36cqw;width:14cqw}
- .ytree{left:-16cqw;bottom:128cqw;width:56cqw}
- .swing{left:24cqw;bottom:112cqw;width:74cqw}
- .slide{left:3cqw;bottom:58cqw;width:62cqw}
- .ycart{right:-2cqw;bottom:66cqw;width:40cqw}.ybal{right:27cqw;bottom:98cqw;width:10cqw}.ybal2{right:0;bottom:100cqw;width:10cqw}
- .saw{left:12cqw;bottom:16cqw;width:74cqw}.ybench,.yshut{display:none}
- .yhop{left:4cqw;bottom:4cqw;width:46cqw}.yball{right:14cqw;bottom:5cqw;width:13cqw}
- .hero .sun{left:-22px;top:-16px;width:104px}
- .phuong{width:210px;right:-46px;top:-30px}
- .say{top:62px;width:min(86vw,46svh)}
- .say .d{display:none}.say .m{display:block}
- .info{font-size:21px;padding:5px 16px 7px}
- .c1{width:42vw;left:-9vw;top:30svh}.c2{width:36vw;right:-8vw;top:38svh}.c3{display:none}
- .hill{height:33svh}
- .school{height:auto;width:78vw;bottom:27svh}
- .p-b1{left:1vw;bottom:9svh;width:min(38vw,24svh)}
- .p-b2{right:2vw;bottom:13svh;width:min(30vw,19svh)}
- .p-b4{right:auto;left:33vw;bottom:12svh;width:min(34vw,20svh)}
- .p-b3{left:auto;right:7vw;bottom:-1svh;width:min(22vw,12svh)}
- .p-b5{left:33vw;bottom:0;width:min(27vw,14svh)}
- .card-sec{padding:44px 14px 110px}
- .open.card{translate:0 0}
- .back{display:none}
- .open .flap{transform:rotateY(-100deg);visibility:hidden;transition:transform .8s ease-in,visibility 0s .8s}
- .when{display:flex;justify-content:center;gap:12px}
- .when img{width:min(38vw,170px);object-fit:contain}
- .lop-sec{padding:74px 0 120px}
- .lop-sec h2,.lop-sec p{padding:0 20px}
- .pane{border-left:0;border-right:0;rotate:none}
- .pane img{width:max(230vw,820px);max-width:none}
- .hint{display:block;font-size:20px!important;margin:12px auto 0!important}
- .mems{grid-template-columns:1fr 1fr;gap:18px 6px;max-width:520px}
- .mems li{padding:8px 8px 10px}
-}
-
-@media (prefers-reduced-motion:no-preference){
- .pal img{animation:fa .56s steps(1) infinite}
- .pal img+img{animation:fb .56s steps(1) infinite}
- @keyframes fa{0%{opacity:1}50%,100%{opacity:0}}
- @keyframes fb{0%{opacity:0}50%,100%{opacity:1}}
- .hop{animation:hop 1.5s cubic-bezier(.3,0,.4,1) infinite}
- @keyframes hop{0%,100%{transform:scale(1.04,.95)}14%{transform:scale(.97,1.04)}45%{transform:translateY(-13%) rotate(4deg)}78%{transform:scale(.98,1.02)}88%{transform:scale(1.05,.93)}}
- .sway{animation:sway 2.4s ease-in-out infinite alternate}
- @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
- .run{animation:run 13s linear infinite}
- @keyframes run{0%{transform:translateX(62vw)}46%{transform:translateX(-68vw)}50%{transform:translateX(-68vw) scaleX(-1)}96%{transform:translateX(62vw) scaleX(-1)}100%{transform:translateX(62vw)}}
- .hero .sun{animation:spin 1.6s steps(2) infinite alternate}
- @keyframes spin{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
- .cloud{animation:drift 16s ease-in-out infinite alternate}
- .c2{animation-duration:21s;animation-direction:alternate-reverse}
- @keyframes drift{from{transform:translateX(-5vw)}to{transform:translateX(6vw)}}
- .phuong{transform-origin:100% 0;animation:branch 5s ease-in-out infinite alternate}
- @keyframes branch{from{transform:rotate(-1.4deg)}to{transform:rotate(2deg)}}
- .say h1{animation:drop .9s var(--pop) both}
- @keyframes drop{from{transform:translateY(-60px) rotate(-4deg) scale(.86)}}
- .petal{animation:fall var(--t) linear var(--w) infinite}
- @keyframes fall{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--x),1200px) rotate(var(--r))}}
- .sp{animation:strip var(--d,.6s) steps(var(--n)) infinite}
- @keyframes strip{to{background-position-x:calc(100%*var(--n)/(var(--n) - 1))}}
- .who{animation:none}
- .bfly{animation:flit 9s ease-in-out infinite alternate}.bfly img,.bfly img+img{animation-duration:.26s}.f2{animation-duration:12s;animation-direction:alternate-reverse}
- @keyframes flit{0%{transform:translate(0,0)}20%{transform:translate(8vw,-9svh) rotate(14deg)}40%{transform:translate(3vw,-20svh) rotate(-10deg)}60%{transform:translate(-9vw,-12svh) rotate(12deg)}80%{transform:translate(-13vw,3svh) rotate(-12deg)}100%{transform:translate(4vw,6svh)}}
- .bus{animation:drive 11s infinite}
- @keyframes drive{0%{translate:-50cqw 0;animation-timing-function:cubic-bezier(.2,.6,.3,1)}34%,60%{translate:28cqw 0;animation-timing-function:cubic-bezier(.6,0,.9,.6)}92%,100%{translate:112cqw 0}}
- .wh{animation:turn 11s infinite}
- @keyframes turn{0%{transform:rotate(0);animation-timing-function:cubic-bezier(.2,.6,.3,1)}34%,60%{transform:rotate(1000deg);animation-timing-function:cubic-bezier(.6,0,.9,.6)}92%,100%{transform:rotate(2100deg)}}
- .shake{animation:shake .32s steps(2) infinite}
- @keyframes shake{from{transform:translateY(0) rotate(-.3deg)}to{transform:translateY(-1.4%) rotate(.4deg)}}
- .wait{animation:board 11s infinite;transform-origin:50% 100%}
- @keyframes board{0%,30%{transform:none;opacity:1}38%{transform:translateY(-22%)}42%{transform:none}46%{transform:translateY(-22%)}50%{transform:none;opacity:1}57%{transform:translate(-90%,-60%) scale(.5);opacity:1}59%,94%{transform:translate(-120%,-50%) scale(.3);opacity:0}96%{transform:scale(1,.2);opacity:1}100%{transform:none}}
- .dogrun{animation:trot 11s linear infinite}.dogrun img,.dogrun img+img{animation-duration:.24s}
- @keyframes trot{0%{translate:-40cqw 0}34%{translate:14cqw 0}58%{translate:20cqw 0}100%{translate:104cqw 0}}
- .henrun{animation:peck 9s ease-in-out infinite alternate}.henrun img,.henrun img+img{animation-duration:.36s}
- @keyframes peck{from{translate:-34cqw 0}to{translate:16cqw 0}}
- .moto{animation:vroom 11s linear 3s infinite}
- @keyframes vroom{0%,52%{translate:-30cqw 0}78%,100%{translate:120cqw 0}}
- .anim .card:not(.open) .flap{animation:none}
- .chalk path{animation:none}.wrote path{animation:write 1.3s ease-in-out both}.wrote path:nth-child(2){animation-delay:.9s}.wrote path:nth-child(3){animation-delay:1.5s}.wrote path:nth-child(4){animation-delay:2.1s}
- @keyframes write{from{stroke-dashoffset:1.1}to{stroke-dashoffset:0}}
- .films li:hover .film{animation-duration:calc(var(--d)*.45)}
- .g3{animation:call 1.4s ease-in-out infinite}
- @keyframes call{0%,100%{transform:none}50%{transform:translateY(-7%) scale(1.05)}}
- .off,.off *{animation-play-state:paused!important}
- .wig{animation:wig .9s steps(2) infinite alternate}
- @keyframes wig{from{transform:rotate(-5deg)}to{transform:rotate(7deg)}}
- .bob{transform-origin:50% 100%;animation:bob 3.2s ease-in-out infinite alternate}
- .bob.b{animation-duration:2.6s;animation-delay:-1s}.bob.c{animation-duration:3.8s;animation-delay:-2s}
- @keyframes bob{from{transform:translateY(6%) rotate(-5deg)}to{transform:translateY(-9%) rotate(6deg)}}
- .roll{animation:roll 5s ease-in-out infinite alternate}
- @keyframes roll{from{transform:translateX(-90%) rotate(-200deg)}to{transform:translateX(90%) rotate(160deg)}}
- .fly{animation:fly 11s linear infinite}
- @keyframes fly{from{transform:translate(-45vw,12svh) rotate(6deg)}50%{transform:translate(18vw,-6svh) rotate(-8deg)}to{transform:translate(80vw,4svh) rotate(10deg)}}
- .seat{animation:swing 1.9s ease-in-out infinite alternate}.seat.b{animation-duration:1.6s;animation-delay:-.7s}
- @keyframes swing{from{transform:rotate(15deg)}to{transform:rotate(-15deg)}}
- .saw .fr{animation:saw 1.3s cubic-bezier(.6,0,.4,1) infinite alternate}
- @keyframes saw{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
- .rider{animation:rider 4.4s linear infinite}
- @keyframes rider{0%{opacity:0;transform:translate(-6%,-110%)}7%,24%{opacity:1;transform:translate(-6%,-69%)}34%{transform:translate(44%,-48%) rotate(8deg)}44%{transform:translate(85%,-8%) rotate(14deg)}52%{transform:translate(120%,26%) rotate(4deg)}62%{transform:translate(168%,33%)}70%{transform:translate(180%,8%)}78%,90%{opacity:1;transform:translate(192%,40%)}96%,100%{opacity:0;transform:translate(192%,40%)}}
- .card:not(.open) .flap{animation:peek 2.6s ease-in-out infinite}
- @keyframes peek{0%,60%,100%{transform:rotateY(0)}75%{transform:rotateY(-17deg)}85%{transform:rotateY(-9deg)}}
- .snap .flash{animation:snap .7s ease-out}
- @keyframes snap{0%{opacity:0}8%{opacity:1}100%{opacity:0}}
- .snap .pane{animation:shot .7s var(--pop)}
- @keyframes shot{from{transform:scale(.94) rotate(2deg)}}
-}
-@media (prefers-reduced-motion:reduce){.flap,.card,.mems li,.btn{transition:none}.petal{display:none}}
+@media(max-width:480px){#np{grid-template-columns:62px minmax(0,1fr) auto auto;gap:2px 9px}.tape{width:62px}#np .ti{font-size:18px}#np .ti small{font-size:15px}#eq{display:none}}
+@media(max-height:480px){:root{--ph:66px}#np{padding:3px 10px;bottom:4px}.tape{width:60px}#np .ti{font-size:17px}.ic{width:38px;height:38px}}
 </style>
 </head>
 <body>
-<main>
-<section class="hero" id="top">
-  <img class="sun" src="img/sun.webp" alt="" width="600" height="600">
-  <img class="cloud c1" src="img/cloud0.webp" alt=""><img class="cloud c2" src="img/cloud1.webp" alt=""><img class="cloud c3" src="img/cloud0.webp" alt="">
-  <img class="school" src="img/school.webp" alt="Trường THCS Đặng Thai Mai vẽ tay, mái đỏ tường vàng">
-  <img class="hill" src="img/hill.webp" alt="">
-  <div class="pal sway p-b4"><img src="img/b4_a.webp" alt=""><img src="img/b4_b.webp" alt=""></div>
-  <div class="pal hop p-b3"><img src="img/b3_a.webp" alt=""><img src="img/b3_b.webp" alt=""></div>
-  <div class="pal sway p-b2"><img src="img/b2_a.webp" alt="Bạn gấu mèo cầm máy ảnh"><img src="img/b2_b.webp" alt=""></div>
-  <div class="pal sway p-b1"><img src="img/b1_a.webp" alt="Bạn khủng long mặc đồng phục, giơ hai ngón tay"><img src="img/b1_b.webp" alt=""></div>
-  <div class="pal run p-b5"><img src="img/b5_a.webp" alt=""><img src="img/b5_b.webp" alt=""></div>
-  <img class="phuong" src="img/phuong.webp" alt="">
-  <div class="pal bfly f1"><img src="img/fly_a.webp" alt=""><img src="img/fly_b.webp" alt=""></div><div class="pal bfly f2"><img src="img/fly_a.webp" alt=""><img src="img/fly_b.webp" alt=""></div>
-  <div class="say">
-    <h1><img class="d" src="img/title.webp" alt="Mọi người ơi, chụp kỷ yếu với mình nha!"><img class="m" src="img/titlem.webp" alt="Mọi người ơi, chụp kỷ yếu với mình nha!"></h1>
-    <p class="info"><small>Đức Minh mời mọi người</small>10h30, Chủ nhật 24/1<br>THCS Đặng Thai Mai</p>
+<main id="film">
+  <h1 class="sr">Đức Minh mời bạn chụp kỷ yếu</h1>
+  <div id="box">
+    <video id="v0" muted loop playsinline preload="auto" aria-hidden="true" class="on"></video>
+    <video id="v1" muted playsinline preload="auto" aria-label="Phim hoạt hình vẽ tay: một bạn khủng long nằm mơ thấy cả lớp ra trường, giật mình tỉnh dậy, rồi chừa sẵn một chỗ và rủ bạn đi chụp kỷ yếu"></video>
+    <video id="v2" muted loop playsinline preload="auto" aria-hidden="true"></video>
+    <div class="do" id="a0"><button class="btn" id="go" type="button" disabled>Đang gấp thiệp…</button><span>Nhớ bật loa</span></div>
+    <div class="do off" id="a1"><a class="btn" id="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ch%E1%BB%A5p%20k%E1%BB%B7%20y%E1%BA%BFu%20v%E1%BB%9Bi%20%C4%90%E1%BB%A9c%20Minh&amp;dates=20270124T103000/20270124T113000&amp;ctz=Asia/Ho_Chi_Minh&amp;location=THCS%20%C4%90%E1%BA%B7ng%20Thai%20Mai">Lưu vào lịch</a><button class="btn w" id="again" type="button">Xem lại</button></div>
   </div>
-  <img class="stk s1 bob" src="img/balloon1.webp" alt=""><img class="stk s2 bob b" src="img/balloon3.webp" alt=""><img class="stk s3 bob c" src="img/balloon2.webp" alt=""><img class="stk s4 wig" src="img/cheese.webp" alt=""><img class="stk s5 fly" src="img/plane.webp" alt=""><img class="stk s6" src="img/sign.webp" alt=""><img class="stk s7 roll" src="img/ball.webp" alt=""><img class="stk s8" src="img/bag.webp" alt=""><img class="stk s9 wig" src="img/drum.webp" alt="">
-</section>
-
-<section class="road-sec" id="xe">
-  <img class="tear" src="img/t_road.webp" alt="">
-  <h2>Lên xe đi nè!</h2>
-  <div class="town" role="img" aria-label="Xe buýt vàng chở mấy bạn ghé đón một người, chạy ngang dãy phố có tiệm phở, trà sữa, bánh mì">
-    <div class="houses"></div><div class="tar"></div>
-    <img class="y bm" src="img/bmcart.webp" alt="">
-    <img class="y wait" src="img/you.webp" alt="">
-    <div class="y bus"><div class="shake"><img class="fr" src="img/bus.webp" alt=""></div><img class="wh" style="left:21.92%" src="img/wheel.webp" alt=""><img class="wh" style="left:76.32%" src="img/wheel.webp" alt=""></div>
-    <div class="pal dogrun"><img src="img/dog_a.webp" alt=""><img src="img/dog_b.webp" alt=""></div>
-    <img class="y moto" src="img/moto.webp" alt="">
-    <div class="pal henrun"><img src="img/hen_a.webp" alt=""><img src="img/hen_b.webp" alt=""></div>
-  </div>
-</section>
-
-<section class="card-sec" id="thiep">
-  <img class="stk s10" src="img/pencil.webp" alt=""><img class="stk s11 wig" src="img/medal.webp" alt=""><img class="stk s12 wig" src="img/heart.webp" alt=""><img class="stk s13 bob" src="img/balloon2.webp" alt=""><img class="stk s14" src="img/books.webp" alt=""><img class="stk s15 wig" src="img/bouquet.webp" alt=""><img class="stk s16 wig" src="img/cake.webp" alt=""><img class="stk s17" src="img/diploma.webp" alt=""><img class="stk s18" src="img/bag.webp" alt="">
-  <img class="tear" src="img/t_grass.webp" alt="">
-  <div class="mail" id="mail">
-  <img class="env eb" src="img/env_b.webp" alt=""><img class="env ef" src="img/env_f.webp" alt=""><img class="env el" src="img/env_l.webp" alt=""><img class="env es" src="img/seal.webp" alt="">
-  <div class="card open" id="card">
-    <div class="letter">
-      <p>Mọi người ơi,</p>
-      <p>Mình là Đức Minh. Lớp mình sắp chụp kỷ yếu, mà chỉ có lớp mình thôi thì hơi tiếc.</p>
-      <p>Nên mời mọi người tới chụp chung: <b>10h30 sáng Chủ nhật, 24/1</b>, ở trường <b>THCS Đặng Thai Mai</b>.</p>
-      <p>Bạn trường khác hay người nhà, ai tới mình cũng vui. Ghé chụp một tấm rồi về cũng được nha.</p>
-      <p class="sig"><small>Hẹn gặp mọi người,</small>Đức Minh</p>
-    </div>
-    <button class="flap" id="flap" type="button" aria-expanded="true" aria-label="Đóng hoặc mở tấm thiệp">
-      <span class="face"><img src="img/cover.webp" alt=""></span>
-      <span class="face back"><img src="img/calendar.webp" alt=""><img src="img/clock.webp" alt=""></span>
-    </button>
-  </div>
-  </div>
-  <div class="when"><img src="img/calendar.webp" alt="Tờ lịch 24 tháng 1, Chủ nhật"><img src="img/clock.webp" alt="Đồng hồ chỉ 10 giờ 30"></div>
-</section>
-
-<section class="day-sec" id="ngay">
-  <img class="tear" src="img/t_day.webp" alt="">
-  <h2>Một ngày ở trường tụi mình</h2>
-  <ol class="films">
-    <li><div class="sp film" style="--n:6;--d:0.84s;background-image:url(img/f_drum.webp)"></div><p>6h55, trống vào lớp. Ai còn ngoài cổng thì chạy.</p></li>
-    <li><div class="sp film" style="--n:4;--d:0.56s;background-image:url(img/f_hand.webp)"></div><p>Câu dễ thì cả lớp giơ tay. Câu khó thì ai cũng tìm bút.</p></li>
-    <li><div class="sp film" style="--n:8;--d:0.96s;background-image:url(img/f_shut.webp)"></div><p>Ra chơi. Trái thứ 18, đừng ai làm rớt.</p></li>
-    <li><div class="sp film" style="--n:6;--d:0.54s;background-image:url(img/f_cant.webp)"></div><p>Căn tin còn đúng hai ổ bánh mì.</p></li>
-  </ol>
-</section>
-
-<section class="ball-sec" id="banh">
-  <img class="tear" src="img/t_field.webp" alt="">
-  <h2>Ra chơi là phải đá banh</h2>
-  <div class="match" id="match" role="img" aria-label="Bạn khủng long dẫn bóng rồi sút, bạn gấu mèo bay người bắt hụt, cả khán đài nhảy lên">
-    <div class="sp crowd" style="--n:2;--d:.7s;background-image:url(img/crowd.webp)"></div>
-    <img class="grass" src="img/pitch.webp" alt="">
-    <img class="net" src="img/goal.webp" alt="">
-    <div class="sp who gk"></div><div class="sp who st"></div>
-    <img class="bl" src="img/ball.webp" alt=""><img class="vao" src="img/vao.webp" alt="">
-  </div>
-  <div class="row"><button class="btn" id="kick" type="button">Sút nữa!</button><button class="btn b2" id="smash" type="button">Sút vào màn hình</button></div>
-</section>
-
-<section class="play-sec" id="san">
-  <img class="tear" src="img/t_sky.webp" alt="">
-  <h2>Chụp xong ra sân chơi nha</h2>
-  <div class="yard" role="img" aria-label="Sân trường vẽ tay có xích đu, cầu trượt, bập bênh, xe kem và mấy bạn đang chơi">
-    <img class="y rainb" src="img/rainbow.webp" alt=""><img class="y cl1" src="img/cloud1.webp" alt=""><img class="y cl2" src="img/cloud0.webp" alt="">
-    <img class="y ykite bob" src="img/kite.webp" alt="">
-    <img class="y ground" src="img/hill.webp" alt="">
-    <img class="y ytree" src="img/tree.webp" alt="">
-    <img class="y ybench" src="img/bench.webp" alt="">
-    <div class="y swing"><img class="seat a" src="img/seat1.webp" alt=""><img class="seat b" src="img/seat2.webp" alt=""><img class="fr" src="img/swingf.webp" alt=""></div>
-    <div class="y slide"><img class="fr" src="img/slide.webp" alt=""><img class="rider" src="img/slider.webp" alt=""></div>
-    <img class="y ycart" src="img/cart.webp" alt=""><img class="y ybal bob" src="img/balloon1.webp" alt=""><img class="y ybal2 bob b" src="img/balloon3.webp" alt="">
-    <img class="y yhop" src="img/hop9.webp" alt="">
-    <div class="y saw"><img class="piv" src="img/pivot.webp" alt=""><img class="fr" src="img/plank.webp" alt=""></div>
-    <img class="y yball" src="img/ball.webp" alt=""><img class="y yshut" src="img/shuttle.webp" alt="">
-  </div>
-</section>
-
-<section class="lop-sec" id="lop">
-  <svg class="chalk ck1" viewBox="0 0 220 260" aria-hidden="true"><path pathLength="1" d="M112 60C92 20 34 30 40 78c5 38 50 58 74 86 22-30 64-50 68-88 4-46-52-56-70-16"/><path pathLength="1" d="M20 210c40-14 60 20 96 4s50-10 84-6"/><path pathLength="1" d="M40 236c40-10 70 8 140-6"/></svg>
-  <svg class="chalk ck2" viewBox="0 0 220 260" aria-hidden="true"><path pathLength="1" d="M30 180 104 40l84 142q-80 8-158-2"/><path pathLength="1" d="M58 128q24 4 32 52"/><path pathLength="1" d="M104 40q-4 70 4 142"/><path pathLength="1" d="M20 226h34M37 210v34M80 226h40M150 212l30 30M180 212l-30 30"/></svg>
-  <img class="stk s19 wig" src="img/cam.webp" alt=""><img class="stk s20 wig" src="img/crane.webp" alt=""><img class="stk s21 wig" src="img/globe.webp" alt=""><img class="stk s22 wig" src="img/star.webp" alt=""><img class="stk s23" src="img/icecream.webp" alt=""><img class="stk s24 wig" src="img/cheese.webp" alt=""><img class="stk s25 bob" src="img/palette.webp" alt=""><img class="stk s26 wig" src="img/boba.webp" alt="">
-  <img class="tear" src="img/t_board.webp" alt="">
-  <h2>Đây là lớp mình, đủ 42 đứa</h2>
-  <p>Hôm đó sẽ gặp mấy bạn này nè. Đoán thử coi mình đứng chỗ nào.</p>
-  <div class="lop" id="shot">
-    <div class="pane" tabindex="0" role="group" aria-label="Ảnh lớp, kéo ngang để xem hết"><img src="img/lop_1500.webp" srcset="img/lop_1500.webp 1500w, img/lop_2600.webp 2600w" sizes="(max-width:800px) 230vw, 1240px" width="2600" height="1335" alt="Ảnh lớp 42 bạn vẽ bằng bút chì đen trắng, đứng chen nhau cười và giơ tay trong phòng học thật"></div>
-    <div class="flash"></div>
-    <p class="hint">Kéo ngang để xem hết</p>
-  </div>
-  <button class="btn" id="toss" type="button">Tung mũ!</button>
-</section>
-
-<section class="mem-sec">
-  <img class="stk s27 wig" src="img/shuttle.webp" alt=""><img class="stk s28" src="img/rainbow.webp" alt=""><img class="stk s29 wig" src="img/guitar.webp" alt=""><img class="stk s30 wig" src="img/sunfl.webp" alt=""><img class="stk s31" src="img/gift.webp" alt=""><img class="stk s32 wig" src="img/melon.webp" alt=""><img class="stk s33 wig" src="img/boba.webp" alt=""><img class="stk s34" src="img/drum.webp" alt="">
-  <img class="tear" src="img/t_cork.webp" alt="">
-  <h2>Mấy chuyện này không có trong kỷ yếu</h2>
-  <ul class="mems">
-    <li><img src="img/m_sleep.webp" width="640" height="520" alt="Bạn khủng long ngủ gật trên bàn học">Tiết 5, mắt mở không nổi</li>
-    <li><img src="img/m_snack.webp" width="640" height="520" alt="Bạn củ cải ăn vụng sau hai quyển sách">Đang đọc sách thật mà cô</li>
-    <li><img src="img/m_note.webp" width="640" height="520" alt="Bạn gấu mèo chuyền giấy cho bạn mèo tím">Câu 3 làm sao bây</li>
-    <li><img src="img/m_late.webp" width="640" height="520" alt="Bạn củ cải chạy tới cổng trường">Còn đúng 10 giây</li>
-  </ul>
-</section>
-
-<section class="end">
-  <img class="tear" src="img/t_night.webp" alt="" style="position:absolute">
-  <img class="stk s35 wig" src="img/moon.webp" alt=""><img class="stk s36 wig" src="img/star.webp" alt=""><img class="stk s37 wig" src="img/star.webp" alt=""><img class="stk s38 wig" src="img/star.webp" alt="">
-  <h2 id="left">Hẹn nhau 24/1 nha</h2>
-  <p>10h30 sáng Chủ nhật, trường THCS Đặng Thai Mai.</p>
-  <div class="row"><button class="btn" id="snap" type="button">Chụp thử một tấm!</button><a class="btn b2" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ch%E1%BB%A5p%20k%E1%BB%B7%20y%E1%BA%BFu%20v%E1%BB%9Bi%20%C4%90%E1%BB%A9c%20Minh&amp;dates=20270124T103000/20270124T113000&amp;ctz=Asia/Ho_Chi_Minh&amp;location=THCS%20%C4%90%E1%BA%B7ng%20Thai%20Mai" target="_blank" rel="noopener">Lưu vào lịch</a></div>
-  <div class="fws" aria-hidden="true"></div>
-  <img class="hill" src="img/hill.webp" alt="">
-  <div class="group">
-    <div class="pal sway g1"><img src="img/b4_a.webp" alt=""><img src="img/b4_b.webp" alt=""></div>
-    <div class="pal hop g2"><img src="img/b3_a.webp" alt=""><img src="img/b3_b.webp" alt=""></div>
-    <img class="stk g3" src="img/you.webp" alt="Một chỗ trống chừa sẵn cho bạn">
-    <div class="sp joy" style="--n:6;--d:.72s;background-image:url(img/joy.webp)"></div>
-    <div class="pal sway g5"><img src="img/b6_a.webp" alt=""><img src="img/b6_b.webp" alt=""></div>
-    <img class="stk g6" src="img/tripod.webp" alt="">
-  </div>
-</section>
+  <p class="sr">Thiệp mời. Đức Minh mời bạn tới chụp kỷ yếu với lớp mình. Chủ nhật 24/1, 10h30 sáng, tại THCS Đặng Thai Mai. Bạn bè, người thân, ai tới mình cũng vui. <span id="left"></span></p>
+  <div id="band"></div>
+  <audio id="au" src="audio/nhac2.mp3" preload="auto"></audio>
+  <section id="np" aria-label="Đang phát nhạc">
+    <div class="tape"><img src="img/tape.webp" alt=""><i></i><i></i></div>
+    <div class="ti">Thức Giấc <small>Da LAB</small></div>
+    <div class="pr"><input id="bar" type="range" min="0" max="82.3" step="0.1" value="0" aria-label="Tua nhạc"><div id="eq" aria-hidden="true"></div></div>
+    <button class="ic" id="mute" type="button" aria-label="Tắt tiếng"></button><button class="ic" id="pp" type="button" aria-label="Phát" disabled></button>
+  </section>
 </main>
-<dialog class="pola" id="pola" aria-label="Tấm ảnh chụp thử">
-  <img src="img/selfie.webp" width="920" height="690" alt="Cả nhóm chen nhau chụp hình, ở giữa chừa một chỗ trống ghi Bạn nè">
-  <p>Còn thiếu đúng một người. 24/1 nha!</p>
-  <div class="row"><button class="btn b2" id="again" type="button">Chụp lại</button><button class="btn" id="keep" type="button">Cất đi</button></div>
-</dialog>
 <script>
 {
-const $=q=>document.querySelector(q), calm=matchMedia('(prefers-reduced-motion:reduce)').matches, R=(a,b)=>a+Math.random()*(b-a);
-const card=$('#card'), flap=$('#flap');
-const set=o=>{card.classList.toggle('open',o);flap.setAttribute('aria-expanded',o)};
-flap.onclick=()=>set(!card.classList.contains('open'));
-
-const wait=t=>new Promise(r=>setTimeout(r,t)), pop='cubic-bezier(.2,1.5,.4,1)', small=()=>innerWidth<=800;
-const img=(n,c,p=document.body)=>{const i=new Image();i.src=`img/${n}.webp`;i.alt='';i.className=c;p.append(i);return i};
-
-// paper bits, all drawn
-function burst(x,y,n=26,set=['star','heart','leafp','leafq','flower']){
-  if(calm)return;
-  for(let i=0;i<n;i++){const c=img(set[i%set.length].replace('flower','leafp'),'over');c.style.width=R(16,40)+'px';
-    const a=R(-2.9,-.25),v=R(160,480),dx=Math.cos(a)*v,dy=Math.sin(a)*v,r=R(-500,500);
-    c.animate([{transform:`translate(${x}px,${y}px) scale(.3)`,easing:'cubic-bezier(.1,.7,.4,1)'},{transform:`translate(${x+dx}px,${y+dy}px) rotate(${r*.5}deg)`,offset:.38,easing:'cubic-bezier(.5,0,.9,.6)'},{transform:`translate(${x+dx*1.4}px,${innerHeight+80}px) rotate(${r}deg)`}],{duration:R(1500,2600),fill:'both'}).onfinish=()=>c.remove()}
-}
-
-// the letter flies in, the seal pops, the card climbs out and opens
-async function unwrap(m){
-  const c=$('#card'),[b,f,l,e]=m.querySelectorAll('.env'),k=small()?.46:.56,go=(el,fr,o)=>el.animate(fr,{fill:'both',...o}).finished;
-  const lines=[...c.querySelectorAll('.letter p')];
-  m.classList.remove('sealed');c.style.transform=`scale(${k})`;
-  await go(m,[{transform:'translate(-110vw,-50svh) rotate(-50deg)'},{transform:'translate(4%,2%) rotate(9deg)',offset:.7},{transform:'none'}],{duration:1100,easing:'cubic-bezier(.3,.7,.3,1)'});
-  await go(m,[0,-5,5,-4,4,0].map(a=>({transform:`rotate(${a}deg)`})),{duration:520});
-  go(e,[{transform:'none'},{transform:'scale(1.5) rotate(-20deg)',offset:.3},{transform:'translate(60%,90svh) rotate(260deg)'}],{duration:900,easing:'ease-in'});
-  await wait(260);
-  setTimeout(()=>l.style.zIndex=0,230);
-  await go(l,[{transform:'perspective(1400px) rotateX(0)'},{transform:'perspective(1400px) rotateX(180deg)'}],{duration:480,easing:'ease-in-out'});
-  await go(c,[{transform:`translateY(0) scale(${k})`},{transform:`translateY(-46%) scale(${k})`}],{duration:620,easing:pop});
-  for(const x of [b,f,l])go(x,[{translate:'0 0'},{translate:'0 110svh',rotate:'14deg'}],{duration:900,easing:'cubic-bezier(.5,-.3,.9,.6)'});
-  await wait(180);
-  const q=m.getBoundingClientRect();burst(q.left+q.width/2,q.top+q.height*.35,34);
-  const grow=c.animate([{transform:`translateY(-46%) scale(${k})`},{transform:'none'}],{duration:760,easing:pop,fill:'both'});
-  await grow.finished;c.style.transform='';c.getAnimations().forEach(a=>{if(!(a instanceof CSSTransition))a.cancel()});m.classList.remove('anim');
-  lines.forEach((p,i)=>p.animate([{clipPath:'inset(-10% 100% -20% 0)'},{clipPath:'inset(-10% -5% -20% 0)'}],{duration:700,delay:700+i*420,easing:'linear',fill:'backwards'}));
-  set(true);
-}
-
-// ---- football
-const M=$('#match'),st=$('.st'),gk=$('.gk'),bl=$('.bl'),net=$('.net'),vao=$('.vao'),crowd=$('.crowd');
-let busy=false;
-const strip=(el,name,n)=>{el.getAnimations().forEach(a=>a.id==='s'&&a.cancel());el.style.backgroundImage=`url(img/${name}.webp)`;el.style.setProperty('--n',n)};
-const play=(el,n,ms,loop=true)=>{const a=el.animate({backgroundPositionX:['0%',`${100*n/(n-1)}%`]},{duration:ms,iterations:loop?1/0:1,easing:`steps(${n})`,fill:'forwards'});a.id='s';return a};
-const cell=(el,i,n)=>{el.getAnimations().forEach(a=>a.id==='s'&&a.cancel());el.style.backgroundPositionX=`${100*i/(n-1)}%`};
-const box=()=>{const b=M.getBoundingClientRect();return b.width/100};
-async function match(toScreen){
-  if(busy)return;busy=true;
-  const m=small(),X=m?[14,46,72,-22]:[30,46,82,-9];     // runner stop, ball at the foot, goal, ball height in goal
-  [st,bl,gk,net].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
-  strip(st,'run_o',6);play(st,6,460);strip(gk,'keep',4);cell(gk,0,4);
-  const ready=setInterval(()=>cell(gk,(ready.i=!ready.i)?1:0,4),240);
-  const T=1500;
-  bl.animate([0,.25,.5,.75,1].map((t,i)=>({translate:`${-12+(X[1]+12)*t}cqw ${i%2?-2.4:0}cqw`,rotate:`${t*900}deg`})),{duration:T,fill:'forwards'});
-  await st.animate([{translate:`${-X[0]-26}cqw 0`},{translate:'0 0'}],{duration:T,fill:'forwards'}).finished;
-  strip(st,'kick',5);play(st,5,520,false);await wait(230);
-  if(toScreen){await smash();clearInterval(ready);cell(gk,0,4)}
-  else{
-    setTimeout(()=>{clearInterval(ready);cell(gk,2,4);gk.animate([{translate:'0 0'},{translate:m?'-10cqw -9cqw':'-6cqw -5cqw',offset:.55},{translate:m?'-14cqw 0':'-9cqw 0'}],{duration:620,fill:'forwards',easing:'ease-out'}).finished.then(()=>cell(gk,3,4)).catch(()=>{})},200);
-    await bl.animate([{translate:`${X[1]}cqw 0`,rotate:'0deg',scale:1},{translate:`${(X[1]+X[2])/2}cqw ${X[3]*1.7-6}cqw`,rotate:'500deg',scale:.95,offset:.5},{translate:`${X[2]}cqw ${X[3]-6}cqw`,rotate:'900deg',scale:.8}],{duration:640,fill:'forwards'}).finished;
-    net.animate([0,9,-7,5,-3,0].map(a=>({transform:`skewX(${a}deg)`})),{duration:700});
-    bl.animate([{translate:`${X[2]}cqw ${X[3]-6}cqw`,scale:.8},{translate:`${X[2]-1}cqw ${X[3]*.55}cqw`,scale:.8}],{duration:500,fill:'forwards',easing:'cubic-bezier(.5,0,.8,1.6)'});
-    vao.animate([{opacity:1,transform:'scale(.1) rotate(-20deg)'},{opacity:1,transform:'scale(1.25) rotate(5deg)',offset:.2},{opacity:1,transform:'scale(1) rotate(-3deg)',offset:.32},{opacity:1,transform:'scale(1.06) rotate(3deg)',offset:.82},{opacity:0,transform:'scale(1.2) rotate(0)'}],{duration:2300});
-    const q=M.getBoundingClientRect();burst(q.left+q.width*.5,q.top+q.height*.35,30);
-  }
-  crowd.animate([0,-9,0,-7,0].map(a=>({transform:`translateY(${a}%)`})),{duration:460,iterations:5});
-  await wait(280);strip(st,'joy',6);play(st,6,660);
-  await wait(1900);busy=false;
-}
-// the ball comes straight at you, sticks to the glass, then slides down
-async function smash(){
-  const u=box(),r=bl.getBoundingClientRect(),b=img('ball','over'),S=Math.min(innerWidth,innerHeight)*.62;b.style.width=S+'px';bl.style.opacity=0;
-  const x=innerWidth/2-S/2,y=innerHeight/2-S/2,k=r.width/S;
-  await b.animate([{transform:`translate(${r.left-S/2+r.width/2}px,${r.top-S/2+r.height/2}px) scale(${k})`},{transform:`translate(${x+60}px,${y-innerHeight*.22}px) scale(${.4}) rotate(400deg)`,offset:.55},{transform:`translate(${x}px,${y}px) scale(1.12) rotate(760deg)`}],{duration:680,easing:'ease-in',fill:'both'}).finished;
-  $('main').animate([[0,0],[-14,9],[12,-10],[-8,6],[5,-4],[0,0]].map(([a,c])=>({transform:`translate(${a}px,${c}px)`})),{duration:380});
-  const w=img('bup','over');w.style.width=Math.min(420,innerWidth*.7)+'px';
-  w.animate([{transform:`translate(${innerWidth/2-160}px,${y*.4}px) scale(.2)`},{transform:`translate(${innerWidth/2-Math.min(210,innerWidth*.35)}px,${Math.max(10,y*.4)}px) scale(1.1) rotate(-6deg)`,offset:.2},{transform:`translate(${innerWidth/2-Math.min(210,innerWidth*.35)}px,${Math.max(10,y*.4)}px) rotate(-3deg)`,opacity:1,offset:.8},{transform:`translate(${innerWidth/2-Math.min(210,innerWidth*.35)}px,${Math.max(10,y*.4)}px)`,opacity:0}],{duration:1500,easing:'ease-out',fill:'both'}).onfinish=()=>w.remove();
-  await b.animate([{transform:`translate(${x}px,${y}px) scale(1.12,.9) rotate(760deg)`},{transform:`translate(${x}px,${y+6}px) scale(1) rotate(760deg)`,offset:.12},{transform:`translate(${x}px,${y+40}px) rotate(764deg)`,offset:.5,easing:'ease-in'},{transform:`translate(${x+20}px,${innerHeight+40}px) rotate(800deg)`}],{duration:1500,fill:'both'}).finished;
-  b.remove();bl.style.opacity=1;bl.getAnimations().forEach(a=>a.cancel());
-}
-$('#kick').onclick=()=>match(false);$('#smash').onclick=()=>match(true);
-
-// a lost ball bounces past and everybody runs after it
-async function chase(){
-  const W=innerWidth,h=small()?120:190,b=img('ball','over');b.style.width=h*.34+'px';
-  const N=9;b.animate(Array.from({length:N*2+1},(_,i)=>({transform:`translate(${-80+(W+700)*i/(N*2)}px,${innerHeight-h*.42-(i%2?h*R(.6,1.3):0)}px) rotate(${i*130}deg)`,easing:i%2?'ease-in':'ease-out'})),{duration:4300,fill:'both'}).onfinish=()=>b.remove();
-  ['run_o','run_h','run_s'].forEach((n,i)=>{const e=document.createElement('div');e.className='sp over';e.style.cssText=`--n:6;--d:${.42+i*.04}s;width:${h*1.06}px;height:${h}px;background-image:url(img/${n}.webp)`;document.body.append(e);
-    e.animate([{transform:`translate(${-h*(1.4+i*.95)}px,${innerHeight-h-i*4}px)`},{transform:`translate(${W+700-h*(1.4+i*.95)}px,${innerHeight-h-i*4}px)`}],{duration:4700,delay:260,fill:'both'}).onfinish=()=>e.remove()});
-}
-
-// ---- three, two, one
-const pola=$('#pola');
-async function shoot(){
-  if(shoot.on)return;shoot.on=true;pola.close();
-  if(!calm){
-    for(const n of ['n3','n2','n1']){const i=img(n,'over'),H=Math.min(innerHeight*.5,340);i.style.height=H+'px';i.style.width='auto';i.style.left='50%';i.style.top='50%';i.style.translate='-50% -50%';
-      await i.animate([{transform:'scale(.1) rotate(-25deg)'},{transform:'scale(1.15) rotate(6deg)',offset:.3},{transform:'scale(1) rotate(-3deg)',offset:.8},{transform:'scale(1.8)',opacity:0}],{duration:780,fill:'both'}).finished;i.remove()}
-    const f=document.createElement('div');f.className='over';f.style.cssText='inset:0;background:#fff';document.body.append(f);const t=img('tach','over');t.style.cssText='width:min(520px,80vw);left:50%;top:50%;translate:-50% -50%';
-    t.animate([{transform:'scale(.6)'},{transform:'scale(1.1) rotate(-4deg)'}],{duration:320,fill:'both'});await wait(380);
-    f.animate([{opacity:1},{opacity:0}],{duration:900,fill:'both'}).onfinish=()=>f.remove();t.remove();
-  }
-  pola.showModal();
-  if(!calm){pola.animate([{transform:'translateY(-110svh) rotate(-30deg)'},{transform:'translateY(3%) rotate(4deg)',offset:.75},{transform:'rotate(-2deg)'}],{duration:850,easing:'cubic-bezier(.3,.7,.3,1)',fill:'both'});
-    pola.querySelector('img').animate([{filter:'brightness(4) saturate(0)'},{filter:'brightness(2) saturate(.3)',offset:.4},{filter:'none'}],{duration:2600})}
-  shoot.on=false;
-}
-$('#snap').onclick=$('#again').onclick=shoot;$('#keep').onclick=()=>pola.close();
-
-if(!calm){
-  // rest whatever is off screen
-  const rest=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'120px'});
-  document.querySelectorAll('main>section').forEach(x=>rest.observe(x));
-  const once=(q,f,t=.35)=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();f()}},{threshold:t}).observe($(q));
-  once('#match',()=>match(false),.5);once('.mems',chase,.3);
-  document.querySelectorAll('.chalk').forEach(c=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();c.classList.add('wrote')}},{threshold:.5}).observe(c));
-  document.querySelectorAll('.films li,.mems li').forEach((c,i)=>new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();c.animate([{scale:.5,opacity:0},{scale:1.06,opacity:1,offset:.6},{scale:1}],{duration:520,delay:i%4*110,easing:'ease-out',fill:'backwards'})}},{threshold:.15}).observe(c));
-  // fireworks over the last page
-  const fws=$('.fws'),last=$('.end');
-  setInterval(()=>{if(last.classList.contains('off')||document.hidden)return;const f=img('fw'+(1+Math.random()*3|0),'',fws),w=R(120,300);f.style.cssText=`width:${w}px;left:${R(0,88)}%;top:${R(2,42)}%`;
-    f.animate([{opacity:1,transform:'scale(.05)'},{opacity:1,transform:'scale(.5) rotate(8deg)',offset:.25},{opacity:1,transform:'scale(1) rotate(14deg)',offset:.6},{opacity:0,transform:'scale(1.12) translateY(8%)'}],{duration:1300,easing:'steps(9)'}).onfinish=()=>f.remove()},520);
-  // tap an empty spot and a doodle hops out
-  document.addEventListener('click',e=>{if(e.target.closest('.stk,.pal,.y,button,a,dialog,.pane,.over'))return;burst(e.clientX,e.clientY,5)});
-}
-
-if(!calm){
-  const hero=$('.hero');
-  for(let i=0;i<14;i++){const p=new Image();p.src=i%3?'img/leafp.webp':'img/leafq.webp';p.alt='';p.className='petal';
-    p.style.cssText=`left:${R(20,104)}%;width:${R(16,32)}px;--t:${R(7,13)}s;--w:${-R(0,13)}s;--x:${R(-320,-60)}px;--r:${R(-900,900)}deg`;hero.append(p)}
-  // the card starts shut and opens by itself once you reach it
-  if(card.getBoundingClientRect().top>innerHeight*.5){
-    set(false);
-    const mail=$('#mail');mail.classList.add('anim','sealed');
-    new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();unwrap(mail)}},{threshold:.4}).observe(mail);
-  }
-  const s=$('#shot');
-  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();s.classList.add('snap')}},{threshold:.5}).observe(s);
-}
-
-// poke anything drawn and it jumps
-document.addEventListener('click',e=>{const k=e.target.closest('.stk,.pal,.y');if(!k||calm)return;
-  k.animate([{scale:1},{scale:'1.18 .8',offset:.2},{scale:'.88 1.22',offset:.45},{scale:'1.06 .95',offset:.72},{scale:1}],{duration:520,easing:'ease-out'})});
-
-const pane=$('.pane');pane.querySelector('img').decode().then(()=>{pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)*.22}).catch(()=>{});
-
-$('#toss').onclick=()=>{
-  const b=$('#shot').getBoundingClientRect(), n=calm?0:30;
-  for(let i=0;i<n;i++){const c=new Image();c.src=i%2?'img/cap1.webp':'img/cap2.webp';c.alt='';c.className='cap';document.body.append(c);
-    const x=Math.min(innerWidth-70,Math.max(0,b.left)+R(.02,.94)*Math.min(b.width,innerWidth)),y=Math.min(innerHeight,b.top+b.height*R(.45,.6)),h=R(260,620),dx=R(-90,90),r=R(-540,540),k=R(.6,1.1);
-    c.animate([{transform:`translate(${x}px,${y}px) scale(${k*.5})`,easing:'cubic-bezier(.1,.7,.4,1)'},{transform:`translate(${x+dx*.6}px,${y-h}px) rotate(${r*.5}deg) scale(${k})`,offset:.42,easing:'cubic-bezier(.6,0,.9,.6)'},{transform:`translate(${x+dx}px,${innerHeight+120}px) rotate(${r}deg) scale(${k})`}],{duration:R(1700,2700),delay:R(0,350),fill:'both'}).onfinish=()=>c.remove()}
-};
-
-const d=Math.ceil((Date.UTC(2027,0,24,3,30)-Date.now())/864e5);
-if(d>1)$('#left').textContent=`Còn ${d} ngày nữa thôi đó`;else if(d===1)$('#left').textContent='Sắp tới giờ rồi đó';
+const $=q=>document.querySelector(q),film=$('#film'),box=$('#box'),v=[$('#v0'),$('#v1'),$('#v2')],flm=v[1],au=$('#au'),bar=$('#bar'),go=$('#go'),pp=$('#pp'),mu=$('#mute'),eq=$('#eq'),reels=document.querySelectorAll('.tape i');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,END=45.9,SONG=82.345,ENV=["35556754677777766776799765666676677676666666889666677776777676788876677666766545668786887778788777887889677777777777777787666656677765666668766566666766655666456666666566566556678655444477654332258687434347776445556877555667777655555876756455698764555589865555569875556567775466667977656666887656666798766566698765555689875565669876556637876556666878853344897645556698755566778764545579686555569876455557987555555887645656887556666787755666688865566678776556669967555566887545666987655664322225665697885444479775465669876556677876555557977555555997645455798765555598765664579755666769886565668987557666987666556896755565799755566699865566569875567668889654447987646666988656567788755556797875555589775555569876455558886556557985556766777646667797765666698765656679676455668876556667977546653222245665787864344543336888743332656763222555669877555555333389876322335555432215565798665766764323998543222466665323366667977655666432159997633334666322224566679897434443323688876223256666422245556887756555533337897643333555543322566579875576766432289954422336666543335656797664556654323999773212456632111356665332222222111111111222222222222111221133333323333222211112222222222221122111222333333333332222233333332233322232222222222212211112112232232222222222222122112221111111111221111112221211222112322222222222211112211112111222222222222233333223332332122223333322221112222222222221111111111222222222212111111112111212211211111000000000000000000000011010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011100000011100000000000000000000000000000000000000000011000000000000000000000000000000000000000000000000000000000012332211112333111112344456676333343222688875223356676322245566887755555533337987633334555543222556579875576776332399854422336666543335666787764556653324999773212466632111357665322222222111111111222222222222111221133333333332222211112222222222221222111222333333333332322233333332333322232222222222212211111112232232222222222222122112221111111111221112212221211222112222222222222111112211112111222222222222233332223332322122223333322222112222222222221111111111222222222211111111112111212212211111000000000000000000000011010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000011100000111100000000000000000000000000000000000000000011000000000000000000000000000000000000000000000000", "26667677777767777767886656776677666887677877966656666666678766787766686655657766778787666656655577767766666677666668777787666555575544766567676576568665677557988777667657577765977677765796547876598877765378666675659987697557988677655988878776785444555697656766587644788889876888879854576557964457765876657776786445554597543554589764887669776688869888765544977767666996557765798657765597555757568543444449854477778985459999987887789987446898897446876688667897679777667679876676788877677877775448765798775576487655666689765875489876677448987766666864335444987658754696447676798667777678764576559754367767855677666975546555785434555697654777578765677779986665448877767877977677666886557667887775565587433444489643666669766578779989977799977658989985447776698766877798766777789877888889887887766666677778987878677888889988888887888777776777879765577777666797776666767776675445554897576776667657976667677688766645577779876667788565489677776767877776556666797777777667778998778778688877876578877976668787766779776676777788777665655579667687757776796656767877776676667777987665778766557977876445666755433566544555665555433223322555545555444322543255566666665333332225434455545553254322555455444555554543365655544465554454455555433323332223234455465443553335444355456554333222222453224434455544554225556556544333323325542224322344344555555555443336555554235544444433332224444444433322222222222333333333322222222223222223222222221111100001100000000000111111111110001111100010001100001110000000000000000111111100000000000000111100010001110000000000000112210001111100000000000000001110111100000000000000001111100000000000000000000011000000000000000000000000000011011122222222323434433333444575555556566667988778777688877866578887976678887766779776676777788777555655489667787757776796666767877776666567777987665778776557977876445666755432566544655665554433223322555545555444322543256666666664333332225434455545553354322555455444555555543466555544465554554455555343333332222234455465433543335444355456554332222222453224434455444554225556556544333322325542224222444334555555555443336555554335544444433332224444445433222222222222333333333322222222222222222222222211111100001000000000000111111111110001111100010001100001110000000000000000111111100000000010000111100010001100000000000000112210001111100000000000000001110111100000000000000001111000000000000000000000011000000000000000000000000"];   // loudness of the song, 20 readings a second
+const lv=(k,t)=>+(ENV[k][Math.max(0,Math.min(ENV[0].length-1,t*20|0))]||0)/9,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const PLAY='<svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg>',SND='<svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path d="M16 8q4 4 0 8M19 5q6 7 0 14" fill="none" stroke="#14121c" stroke-width="2.4" stroke-linecap="round"/></svg>',OFF='<svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path d="M16 9l6 6M22 9l-6 6" fill="none" stroke="#14121c" stroke-width="2.6" stroke-linecap="round"/></svg>';
+let tall=null,mode=0,drag=false,roll=0,last=0;
+for(let i=0;i<9;i++)eq.append(document.createElement('i'));
+// two films were drawn: a wide one and a tall one
+function size(){const W=innerWidth,H=innerHeight-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ph')),T=W<H;
+  if(T!==tall){tall=T;film.classList.toggle('tall',T);['mo','film','thiep'].forEach((n,i)=>v[i].src=`phim/${n}_${T?'t':'w2'}.mp4`);if(mode!==1&&!calm)v[mode].play().catch(()=>{})}
+  const w=T?900:2000,h=T?1600:900,s=Math.min(Math.max(W/w,H/h),T?Math.min(W/w,H/h)*1.12:Math.min(W/1460,H/h*1.1));box.style.width=w*s+'px';box.style.height=h*s+'px';box.style.top=(H-h*s)/2+'px';box.style.marginLeft=-w*s/2+'px'}
+addEventListener('resize',size);size();
+const BG=['#14163a','#14121c','#ffc454'];
+function show(m){mode=m;const a=v[m];const sw=()=>{if(mode===m)v.forEach((e,i)=>e.classList.toggle('on',i===m))};
+  if(m!==1){a.currentTime=0;if(!calm)a.play().catch(()=>{})}
+  if(a.readyState>=2&&!a.seeking)sw();else{a.addEventListener('seeked',sw,{once:true});setTimeout(sw,600)}
+  v.forEach((e,i)=>{if(i!==m&&i!==1)e.pause()});film.style.background=BG[m];$('#a0').classList.toggle('off',m!==0);$('#a1').classList.toggle('off',m!==2);face()}
+const face=()=>{const run=!au.paused&&!au.ended;pp.innerHTML=run?PAUSE:PLAY;pp.setAttribute('aria-label',run?'Dừng':'Phát');mu.innerHTML=au.muted?OFF:SND;mu.setAttribute('aria-label',au.muted?'Bật tiếng':'Tắt tiếng')};
+// the song leads: the film follows it, then the card stays up while the music plays on
+function play(from){if(from!=null)au.currentTime=from;const t=au.currentTime;if(t<END){flm.currentTime=t;flm.play().catch(()=>{});if(mode!==1)show(1)}else if(mode!==2)show(2);au.play().catch(()=>face())}
+go.onclick=()=>play(calm?END:0);$('#again').onclick=()=>play(0);
+pp.onclick=()=>{if(!au.paused)au.pause();else play(mode===0?(calm?END:0):null)};
+mu.onclick=()=>{au.muted=!au.muted;face()};
+bar.oninput=()=>{drag=true;const t=+bar.value;au.currentTime=t;if(t<END){flm.currentTime=t;if(mode!==1)show(1)}else if(mode!==2)show(2)};bar.onchange=()=>drag=false;
+au.onended=()=>{au.currentTime=SONG;au.play().catch(()=>face())};au.onplay=au.onpause=face;      // the song ends quietly and comes back quietly
+function follow(t,run){if(mode!==1)return;if(t>=END-.02){show(2);return}
+  if(!run){if(!flm.paused)flm.pause();return}
+  if(flm.paused&&!flm.ended)flm.play().catch(()=>{});if(flm.seeking||flm.readyState<3)return;
+  const d=t-flm.currentTime;if(Math.abs(d)>.4)flm.currentTime=t+.08;else flm.playbackRate=1+cl(d*.7,-.12,.12)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){au.pause()}else if(mode!==1&&!calm)v[mode].play().catch(()=>{})});
+document.addEventListener('keydown',e=>{if(e.key===' '&&!e.target.closest('button,a,input')&&!go.disabled){e.preventDefault();pp.click()}});
+function tick(ms){const dt=Math.min(.1,(ms-last)/1000);last=ms;const t=au.currentTime||0,run=!au.paused&&!au.ended,at=t<SONG?t:END+t-SONG;follow(t,run);
+  if(!drag)bar.value=at;bar.style.setProperty('--p',100*at/82.3+'%');bar.setAttribute('aria-valuetext',`${Math.floor(at)} giây`);
+  if(run)roll+=dt*170;reels.forEach(r=>r.style.transform=`rotate(${roll}deg)`);
+  [...eq.children].forEach((e,i)=>e.style.transform=`scaleY(${run?.12+.88*cl(lv(i<4?0:1,t-i*.012)*(.55+.45*Math.sin(t*17+i*2.1)**2)):.1})`);
+  requestAnimationFrame(tick)}
+face();requestAnimationFrame(tick);
+const days=Math.ceil((Date.UTC(2027,0,24,3,30)-Date.now())/864e5);if(days>1){$('#left').textContent=`Còn ${days} ngày nữa.`;$('#cal').textContent=`Lưu vào lịch (còn ${days} ngày)`}
+const ready=()=>{if(!go.disabled)return;go.disabled=pp.disabled=false;go.textContent='Mở thiệp'};
+const both=()=>{if(au.readyState>=3&&flm.readyState>=4)ready()};both();[au,flm].forEach(e=>e.addEventListener('canplaythrough',both));setTimeout(ready,9000);
 }
 </script>
 </body>
