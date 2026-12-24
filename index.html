@@ -18,8 +18,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ducminhgraduation.vercel.app/">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="img/mo_t.webp" media="(orientation:portrait)" fetchpriority="high"><link rel="preload" as="image" href="img/mo_w.webp" media="(orientation:landscape)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--ink:#14121c;--paper:#fffae8;--red:#ec3750;--yel:#ffd23f;--ph:94px;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -34,6 +35,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#14163a;color:var(--in
 .do{position:absolute;display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:10px;translate:-50% -50%;white-space:nowrap;transition:opacity .25s,visibility .25s}
 .do.off{opacity:0;visibility:hidden}
 #a0{left:50%;top:84%;flex-direction:column;gap:6px;color:#fff;font-size:20px}
+#film:not(.ok) .do{visibility:hidden}
 #a1{left:65.2%;top:84.2%}
 .tall #a0{top:78%}.tall #a1{left:50%;top:87.4%}
 button,.btn{font:inherit;color:inherit;cursor:pointer}
@@ -77,7 +79,7 @@ button,.btn{font:inherit;color:inherit;cursor:pointer}
   </div>
   <p class="sr">Thiệp mời. Đức Minh mời bạn tới chụp kỷ yếu với lớp mình. Chủ nhật 24/1, 10h30 sáng, tại THCS Đặng Thai Mai. Bạn bè, người thân, ai tới mình cũng vui. <span id="left"></span></p>
   <div id="band"></div>
-  <audio id="au" src="audio/nhac3.mp3" preload="auto"></audio>
+  <audio id="au" src="audio/nhac3.mp3" preload="metadata"></audio>
   <section id="np" aria-label="Đang phát nhạc">
     <div class="tape"><img src="img/tape.webp" alt=""><i></i><i></i></div>
     <div class="ti">Thức Giấc <small>Da LAB</small></div>
@@ -85,7 +87,8 @@ button,.btn{font:inherit;color:inherit;cursor:pointer}
     <button class="ic" id="mute" type="button" aria-label="Tắt tiếng"></button><button class="ic" id="pp" type="button" aria-label="Phát" disabled></button>
   </section>
 </main>
-<script src="phim/ten.js"></script>
+<script>window.TENO={"w":{"mo":[[0,[[1073.6,576.3,53.4,336.7,0.0,1,1]]],[1,[[1072.3,580.0,53.4,336.7,0.009,1,1]]],[2,[[1071.0,583.5,53.4,336.7,0.018,1,1]]],[3,[[1070.0,586.5,53.4,336.7,0.025,1,1]]],[4,[[1069.1,588.8,53.4,336.7,0.03,1,1]]],[5,[[1068.6,590.3,53.4,336.7,0.034,1,1]]],[6,[[1068.4,590.8,53.4,336.7,0.035,1,1]]],[7,[[1068.6,590.3,53.4,336.7,0.034,1,1]]],[8,[[1069.1,588.8,53.4,336.7,0.03,1,1]]],[9,[[1070.0,586.5,53.4,336.7,0.025,1,1]]],[10,[[1071.0,583.5,53.4,336.7,0.018,1,1]]],[11,[[1072.3,580.0,53.4,336.7,0.009,1,1]]],[12,[[1073.6,576.3,53.4,336.7,0.0,1,1]]],[13,[[1074.9,572.5,53.4,336.7,-0.009,1,1]]],[14,[[1076.1,569.0,53.4,336.7,-0.018,1,1]]],[15,[[1077.2,565.9,53.4,336.7,-0.025,1,1]]],[16,[[1078.0,563.6,53.4,336.7,-0.03,1,1]]],[17,[[1078.5,562.1,53.4,336.7,-0.034,1,1]]],[18,[[1078.7,561.6,53.4,336.7,-0.035,1,1]]],[19,[[1078.5,562.1,53.4,336.7,-0.034,1,1]]],[20,[[1078.0,563.6,53.4,336.7,-0.03,1,1]]],[21,[[1077.2,565.9,53.4,336.7,-0.025,1,1]]],[22,[[1076.1,569.0,53.4,336.7,-0.018,1,1]]],[23,[[1074.9,572.5,53.4,336.7,-0.009,1,1]]],[24,[[1073.6,576.3,53.4,336.7,0.0,1,1]]],[25,[[1072.3,580.0,53.4,336.7,0.009,1,1]]],[26,[[1071.0,583.5,53.4,336.7,0.018,1,1]]],[27,[[1070.0,586.5,53.4,336.7,0.025,1,1]]],[28,[[1069.1,588.8,53.4,336.7,0.03,1,1]]],[29,[[1068.6,590.3,53.4,336.7,0.034,1,1]]],[30,[[1068.4,590.8,53.4,336.7,0.035,1,1]]],[31,[[1068.6,590.3,53.4,336.7,0.034,1,1]]],[32,[[1069.1,588.8,53.4,336.7,0.03,1,1]]],[33,[[1070.0,586.5,53.4,336.7,0.025,1,1]]],[34,[[1071.0,583.5,53.4,336.7,0.018,1,1]]],[35,[[1072.3,580.0,53.4,336.7,0.009,1,1]]],[36,[[1073.6,576.3,53.4,336.7,0.0,1,1]]],[37,[[1074.9,572.5,53.4,336.7,-0.009,1,1]]],[38,[[1076.1,569.0,53.4,336.7,-0.018,1,1]]],[39,[[1077.2,565.9,53.4,336.7,-0.025,1,1]]],[40,[[1078.0,563.6,53.4,336.7,-0.03,1,1]]],[41,[[1078.5,562.1,53.4,336.7,-0.034,1,1]]],[42,[[1078.7,561.6,53.4,336.7,-0.035,1,1]]],[43,[[1078.5,562.1,53.4,336.7,-0.034,1,1]]],[44,[[1078.0,563.6,53.4,336.7,-0.03,1,1]]],[45,[[1077.2,565.9,53.4,336.7,-0.025,1,1]]],[46,[[1076.1,569.0,53.4,336.7,-0.018,1,1]]],[47,[[1074.9,572.5,53.4,336.7,-0.009,1,1]]]]},"t":{"mo":[[0,[[538.0,964.9,63.8,402.6,0.0,1,1]]],[1,[[536.4,968.8,63.8,402.6,0.009,1,1]]],[2,[[534.9,972.4,63.8,402.6,0.018,1,1]]],[3,[[533.6,975.5,63.8,402.6,0.025,1,1]]],[4,[[532.7,977.9,63.8,402.6,0.03,1,1]]],[5,[[532.0,979.4,63.8,402.6,0.034,1,1]]],[6,[[531.8,979.9,63.8,402.6,0.035,1,1]]],[7,[[532.0,979.4,63.8,402.6,0.034,1,1]]],[8,[[532.7,977.9,63.8,402.6,0.03,1,1]]],[9,[[533.6,975.5,63.8,402.6,0.025,1,1]]],[10,[[534.9,972.4,63.8,402.6,0.018,1,1]]],[11,[[536.4,968.8,63.8,402.6,0.009,1,1]]],[12,[[538.0,964.9,63.8,402.6,0.0,1,1]]],[13,[[539.6,961.0,63.8,402.6,-0.009,1,1]]],[14,[[541.0,957.3,63.8,402.6,-0.018,1,1]]],[15,[[542.3,954.2,63.8,402.6,-0.025,1,1]]],[16,[[543.3,951.8,63.8,402.6,-0.03,1,1]]],[17,[[543.9,950.2,63.8,402.6,-0.034,1,1]]],[18,[[544.1,949.7,63.8,402.6,-0.035,1,1]]],[19,[[543.9,950.2,63.8,402.6,-0.034,1,1]]],[20,[[543.3,951.8,63.8,402.6,-0.03,1,1]]],[21,[[542.3,954.2,63.8,402.6,-0.025,1,1]]],[22,[[541.0,957.3,63.8,402.6,-0.018,1,1]]],[23,[[539.6,961.0,63.8,402.6,-0.009,1,1]]],[24,[[538.0,964.9,63.8,402.6,0.0,1,1]]],[25,[[536.4,968.8,63.8,402.6,0.009,1,1]]],[26,[[534.9,972.4,63.8,402.6,0.018,1,1]]],[27,[[533.6,975.5,63.8,402.6,0.025,1,1]]],[28,[[532.7,977.9,63.8,402.6,0.03,1,1]]],[29,[[532.0,979.4,63.8,402.6,0.034,1,1]]],[30,[[531.8,979.9,63.8,402.6,0.035,1,1]]],[31,[[532.0,979.4,63.8,402.6,0.034,1,1]]],[32,[[532.7,977.9,63.8,402.6,0.03,1,1]]],[33,[[533.6,975.5,63.8,402.6,0.025,1,1]]],[34,[[534.9,972.4,63.8,402.6,0.018,1,1]]],[35,[[536.4,968.8,63.8,402.6,0.009,1,1]]],[36,[[538.0,964.9,63.8,402.6,0.0,1,1]]],[37,[[539.6,961.0,63.8,402.6,-0.009,1,1]]],[38,[[541.0,957.3,63.8,402.6,-0.018,1,1]]],[39,[[542.3,954.2,63.8,402.6,-0.025,1,1]]],[40,[[543.3,951.8,63.8,402.6,-0.03,1,1]]],[41,[[543.9,950.2,63.8,402.6,-0.034,1,1]]],[42,[[544.1,949.7,63.8,402.6,-0.035,1,1]]],[43,[[543.9,950.2,63.8,402.6,-0.034,1,1]]],[44,[[543.3,951.8,63.8,402.6,-0.03,1,1]]],[45,[[542.3,954.2,63.8,402.6,-0.025,1,1]]],[46,[[541.0,957.3,63.8,402.6,-0.018,1,1]]],[47,[[539.6,961.0,63.8,402.6,-0.009,1,1]]]]}}</script>
+<script src="phim/ten.js" async></script>
 <script>
 {
 const $=q=>document.querySelector(q),film=$('#film'),box=$('#box'),v=[$('#v0'),$('#v1'),$('#v2')],flm=v[1],au=$('#au'),bar=$('#bar'),go=$('#go'),pp=$('#pp'),mu=$('#mute'),eq=$('#eq'),reels=document.querySelectorAll('.tape i');
@@ -103,8 +106,11 @@ function spill(){const a=v.find(e=>e.classList.contains('on'));if(edge.hidden||!
   const n=X*Math.min(rim,gx/(W-2*gx)),r=W-gx;                       // only the rim: no lettering there
   pen.setTransform(-1,0,0,1,2*gx,0);pen.drawImage(a,0,0,n,Y,gx-1,0,gx+1,H);pen.setTransform(-1,0,0,1,2*r,0);pen.drawImage(a,X-n,0,n,Y,r-gx,0,gx+1,H)}
 // two films were drawn: a wide one and a tall one
+let rest=false,still=false;const pic=new Image();pic.onload=()=>{still=true;name_()};
+const big=()=>{const k=tall?'t':'w';rest=true;v[1].src=`phim/film_${k}3.mp4`;v[2].src=`phim/thiep_${k}3.mp4`;au.preload='auto'};
+const later=()=>{if(!rest)big()};v[0].addEventListener('canplay',later,{once:true});v[0].addEventListener('error',later,{once:true});setTimeout(later,1500);
 function size(){const tc=$('#ten');const W=innerWidth,H=innerHeight-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ph')),T=W<H;
-  if(T!==tall){tall=T;film.classList.toggle('tall',T);['mo','film','thiep'].forEach((n,i)=>v[i].src=`phim/${n}_${T?'t':'w'}3.mp4`);if(mode!==1&&!calm)v[mode].play().catch(()=>{})}
+  if(T!==tall){tall=T;film.classList.toggle('tall',T);const k=T?'t':'w';still=false;pic.src=v[0].poster=`img/mo_${k}.webp`;v[2].poster=`img/thiep_${k}.webp`;v[0].src=`phim/mo_${k}3.mp4`;if(rest)big();if(mode!==1&&!calm)v[mode].play().catch(()=>{})}
   const w=T?900:2000,h=T?1600:900,s=Math.min(Math.max(W/w,H/h),T?Math.min(W/w,H/h)*1.05:Math.min(W/1460,H/h));box.style.width=w*s+'px';box.style.height=h*s+'px';box.style.top=(H-h*s)/2+'px';box.style.marginLeft=-w*s/2+'px';
   {const q=Math.min(2,devicePixelRatio||1,1800/(w*s)*1.2);tc.width=Math.max(1,w*s*q|0);tc.height=Math.max(1,h*s*q|0);shown=''}
   gx=Math.max(0,(W-w*s)/2);gy=Math.max(0,(H-h*s)/2);edge.width=Math.max(1,W|0);edge.height=Math.max(1,H|0);edge.hidden=gx<1&&gy<1;rim=T?.075:.13;soft=gy>=1||gx/(w*s)>rim*1.6;edge.style.filter=soft?'blur(22px)':'';edge.style.transform=soft?'scale(1.1)':'';seen=-1}
@@ -139,10 +145,10 @@ function pencil(g,idx){const[cx,cy,h,wide,ang,col,k]=g;let L=[TEN],z=Math.min(h,
     if(col===3){go('#fff',5.4);go('#14121c',3.9);go(INK[3],2.05)}else go(INK[col],wd);tp.restore()});tp.restore()}
 const FPS=8000/630,NAME=['mo','film','thiep'],tm=[0,0,0];
 v.forEach((e,i)=>{if(e.requestVideoFrameCallback){const f=(_,m)=>{tm[i]=m.mediaTime;e.requestVideoFrameCallback(f);name_()};e.requestVideoFrameCallback(f)}});
-function name_(){const i=v.findIndex(e=>e.classList.contains('on')),T=window.TENO&&TENO[tall?'t':'w'];if(i<0||!T||v[i].readyState<2)return;
-  const time=v[i].requestVideoFrameCallback&&!v[i].seeking?tm[i]:v[i].currentTime,idx=Math.floor(time*FPS+.3),A=T[NAME[i]];let a=0,b=A.length-1;while(a<b){const m=a+b+1>>1;if(A[m][0]<=idx)a=m;else b=m-1}
+function name_(){const i=v.findIndex(e=>e.classList.contains('on')),T=window.TENO&&TENO[tall?'t':'w'];if(i<0||!T||v[i].readyState<2&&(i===1||i===0&&!still))return;
+  const time=v[i].readyState<2?0:v[i].requestVideoFrameCallback&&!v[i].seeking?tm[i]:v[i].currentTime,idx=Math.floor(time*FPS+.3),A=T[NAME[i]];if(!A)return;let a=0,b=A.length-1;while(a<b){const m=a+b+1>>1;if(A[m][0]<=idx)a=m;else b=m-1}
   const key=[i,tall,A[a][0],A[a][1].length?idx>>1:0,tc.width].join();if(key===shown)return;shown=key;tp.setTransform(1,0,0,1,0,0);tp.clearRect(0,0,tc.width,tc.height);const s=tc.width/(tall?900:2000);tp.scale(s,s);A[a][1].forEach(g=>pencil(g,idx))}
-addEventListener('resize',size);size();
+addEventListener('resize',size);size();film.classList.add('ok');
 if(TEN!=='BẠN')document.title=`Đức Minh mời ${TEN} chụp kỷ yếu`;
 const BG=['#14163a','#14121c','#f6c074'];
 function show(m){mode=m;const a=v[m];const sw=()=>{if(mode===m)v.forEach((e,i)=>e.classList.toggle('on',i===m))};
